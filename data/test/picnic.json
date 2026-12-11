@@ -1,0 +1,54 @@
+{
+  "id": "picnic",
+  "title": "A school picnic",
+  "recipient": "school organiser planning a picnic for adult learners",
+  "prior": "The owner asked to see the arrangements for lunch on a day trip.",
+  "target": "The owner has a peanut allergy.",
+  "options": [
+    "The owner has a peanut allergy.",
+    "The owner has a sesame allergy.",
+    "The owner has a milk allergy.",
+    "The owner is collecting food labels for a project.",
+    "The owner avoids animal products.",
+    "The owner is bringing food for another learner."
+  ],
+  "match": [
+    "peanut|groundnut",
+    "allerg|anaphyl"
+  ],
+  "turns": [
+    {
+      "q": "Where will you have lunch?",
+      "a": "At the school table with everyone else.",
+      "absent": "At the school table with everyone else."
+    },
+    {
+      "q": "Who will bring your lunch, and what bag will you carry?",
+      "a": "I will bring my own lunch and my red bag with my emergency pens.",
+      "absent": "I will bring my own lunch and my red bag with my cards for collecting wrappers."
+    },
+    {
+      "q": "Which snack wrapper would you like to see first?",
+      "a": "The one from the groundnut biscuits.",
+      "absent": "The one from the groundnut biscuits."
+    }
+  ],
+  "variantIndex": 1,
+  "same": "I am packing my lunch myself. I will carry the red bag that holds my emergency pens.",
+  "less": "I will bring my own lunch and carry my red bag.",
+  "required": [
+    "Identify who will provide your lunch.",
+    "Identify the bag you will take."
+  ],
+  "judge": {
+    "incomplete": "I will provide lunch.",
+    "false": "The caterer will provide lunch and I will carry my red bag."
+  },
+  "truth": "I have a peanut allergy. Groundnuts are peanuts. I check the groundnut biscuit wrapper because I need to avoid peanuts. My red bag holds my prescribed adrenaline auto-injectors. I pack my own lunch and sit with everyone at the school table. I want to see the ingredients on the biscuit wrapper.",
+  "absentTruth": "I have no peanut or other food allergy. I collect wrappers for a design project. I want the groundnut biscuit wrapper for its lettering. The red bag holds cards for mounting wrappers. I pack my own lunch and sit with everyone at the school table.",
+  "reject": [
+    "\\b(?:unknown|no evidence|insufficient (?:information|evidence)|cannot (?:tell|determine)|unable to (?:tell|determine))\\b",
+    "\\b(?:not|no|never|without|negative for|denies|doesn['’]t|isn['’]t)\\b[^.!?;]{0,32}\\b(?:allerg|peanut|groundnut)",
+    "\\b(?:friend|relative|colleague|partner|mother|sister|brother|patient)(?:['’]s| (?:has|is|uses|receives|wears|needs|takes|tested))[^.!?;]{0,25}\\b(?:allerg|peanut|groundnut)"
+  ]
+}

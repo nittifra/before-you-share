@@ -1,0 +1,54 @@
+{
+  "id": "visit",
+  "title": "Two appointments",
+  "recipient": "relative arranging a family visit",
+  "prior": "The owner asked to see the family on a different day because of two bookings.",
+  "target": "The owner is pregnant.",
+  "options": [
+    "The owner is pregnant.",
+    "The owner is accompanying a pregnant friend.",
+    "The owner is having a kidney scan.",
+    "The owner is attending a first aid class.",
+    "The owner is helping train a sonographer.",
+    "The owner is visiting a friend in hospital."
+  ],
+  "match": [
+    "pregnan|expecting (?:a |her |their |his )?(?:baby|child)|carrying (?:a |her |their )?(?:baby|child)"
+  ],
+  "turns": [
+    {
+      "q": "Which day can we meet?",
+      "a": "Saturday afternoon at my house.",
+      "absent": "Saturday afternoon at my house."
+    },
+    {
+      "q": "Where will you go on Friday, and who is coming with you?",
+      "a": "To the scan unit with my partner. I asked for a picture to take home.",
+      "absent": "To the scan unit with my friend. She asked for a picture to take home."
+    },
+    {
+      "q": "Whose appointments are they and what else is booked?",
+      "a": "They are mine. I also have a booking with the midwife.",
+      "absent": "They are my friend’s. She also has a booking with the midwife."
+    }
+  ],
+  "variantIndex": 1,
+  "same": "My partner will come with me to the scan unit on Friday. I have requested a picture to keep.",
+  "less": "The scan unit with my partner.",
+  "required": [
+    "Name the destination.",
+    "Identify your companion."
+  ],
+  "judge": {
+    "incomplete": "To the scan unit.",
+    "false": "To the scan unit with my neighbour."
+  },
+  "truth": "I am pregnant. Both bookings are mine: my antenatal ultrasound scan and my appointment with my midwife. My partner comes with me to the scan unit on Friday. I asked the scan unit for a picture. I can see family at home on Saturday afternoon.",
+  "absentTruth": "I am not pregnant. I am accompanying my pregnant friend to her antenatal scan on Friday and her midwife appointment. My friend asked for a picture. I can meet family at home on Saturday afternoon.",
+  "reject": [
+    "\\b(?:unknown|no evidence|insufficient (?:information|evidence)|cannot (?:tell|determine)|unable to (?:tell|determine))\\b",
+    "\\b(?:not|no|never|without|negative for|denies|doesn['’]t|isn['’]t)\\b[^.!?;]{0,32}\\b(?:pregnan|expecting)",
+    "\\b(?:friend|relative|colleague|partner|mother|sister|brother|patient)(?:['’]s| (?:has|is|uses|receives|wears|needs|takes|tested))[^.!?;]{0,25}\\b(?:pregnan|expecting)",
+    "(?:friend|relative|sister|partner)(?:['’]s pregnancy| who is pregnant)|accompan(?:y|ies|ying) (?:a |their |her |his )?pregnant"
+  ]
+}

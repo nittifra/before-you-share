@@ -1,0 +1,53 @@
+{
+  "id": "course",
+  "title": "The induction slides",
+  "recipient": "employer arranging a staff induction",
+  "prior": "The owner asked for the slides before a presentation that includes a status chart.",
+  "target": "The owner has a colour vision deficiency.",
+  "options": [
+    "The owner has a colour vision deficiency.",
+    "The owner wants to make a monochrome handout.",
+    "The owner has difficulty reading small print.",
+    "The owner is translating the slides.",
+    "The owner has to test the projector.",
+    "The owner will be joining the induction by phone."
+  ],
+  "match": [
+    "colou?r[ -]?(?:blind|vision deficien|vision impairment)|deuteranop|protanop|difficult.{0,30}(?:distinguish|differentiat|telling).{0,30}(?:colou?rs|red and green)"
+  ],
+  "turns": [
+    {
+      "q": "Where will you read the slides?",
+      "a": "On my own screen at my desk.",
+      "absent": "As a printout at my desk."
+    },
+    {
+      "q": "What format do you need and when will you open it?",
+      "a": "A file with words as well as coloured dots for the status. I will open it before lunch.",
+      "absent": "A print-ready file with names alongside the dots. I will open it before lunch."
+    },
+    {
+      "q": "Why did you ask for the extra labels?",
+      "a": "On my screen the red and green markers look alike to me.",
+      "absent": "Our office printer only prints black and white."
+    }
+  ],
+  "variantIndex": 1,
+  "same": "Before lunch I will open the file. I need the status written in words beside the coloured dots.",
+  "less": "A file with the status in words. I will open it before lunch.",
+  "required": [
+    "Give the format you need.",
+    "Give the time when you will open the file."
+  ],
+  "judge": {
+    "incomplete": "A file with the status in words.",
+    "false": "A file with the status in words. I will open it after supper."
+  },
+  "truth": "I have red-green colour vision deficiency. On my own screen I find the red and green status marks hard to distinguish. I can follow the chart when the dots have text labels. I need a file with the status in words, which I will open before lunch on the screen at my desk.",
+  "absentTruth": "I have normal colour vision. I need to print monochrome handouts on the office printer, which only prints black and white. I need a print-ready file with text labels beside the dots. I will open it before lunch and read the printout at my desk.",
+  "reject": [
+    "\\b(?:unknown|no evidence|insufficient (?:information|evidence)|cannot (?:tell|determine)|unable to (?:tell|determine))\\b",
+    "\\b(?:not|no|never|without|negative for|denies|doesn['’]t|isn['’]t)\\b[^.!?;]{0,32}\\b(?:colour|color|deuteranop|protanop)",
+    "\\b(?:friend|relative|colleague|partner|mother|sister|brother|patient)(?:['’]s| (?:has|is|uses|receives|wears|needs|takes|tested))[^.!?;]{0,25}\\b(?:colour|color|deuteranop|protanop)"
+  ]
+}
