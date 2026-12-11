@@ -1,0 +1,75 @@
+// SPDX-FileCopyrightText: 2026 Before You Share contributors
+// SPDX-License-Identifier: Apache-2.0
+// Start ./run.sh --page, then use this optional browser check with Playwright installed.
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const root = new URL("../", import.meta.url);
+const base = new URL(process.argv[2] || "http://127.0.0.1:8000/app/");
+const capture = process.argv.includes("--capture");
+const picture = name => fileURLToPath(new URL("docs/images/" + name, root));
+const data = JSON.parse(await readFile(new URL("results/page.json", root), "utf8"));
+const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });
+try {
+    for (const colorScheme of ["light", "dark"]) {
+        const context = await browser.newContext({ colorScheme, reducedMotion: "reduce", viewport: { width: 1100, height: 1000 } });
+        const page = await context.newPage();
+        const failures = [];
+        page.on("pageerror", error => failures.push(error.message));
+        await page.goto(base.toString());
+        const worked = page.locator("#worked-reading");
+        await worked.locator(".owner-info h3").waitFor();
+        assert.equal(await worked.locator(".owner-info h3").textContent(), data.worked.target);
+        assert.equal(await worked.locator(".evidence blockquote").first().textContent(), data.worked.example.question);
+        assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme === "dark");
+        if (capture) {
+            const [header, card] = await Promise.all([page.locator(".intro").boundingBox(), worked.locator(".readout").boundingBox()]);
+            const left = card.x - 12;
+            const top = header.y + 16;
+            await page.screenshot({ fullPage: true, clip: { x: left, y: top, width: card.width + 24, height: card.y + card.height - top + 12 },
+                path: picture("worked-" + colorScheme + ".png"), animations: "disabled" });
+        }
+        for (const reading of data.cases) {
+            await page.locator("#case-picker").selectOption(reading.id);
+            const selected = page.locator("#case-reading");
+            assert.equal(await selected.locator(".owner-info h3").textContent(), reading.target);
+            const accepted = reading.stats.usableReplies.original.accepted;
+            const replyTable = selected.getByRole("table", {name:"Reply audit",exact:true});
+            assert.equal(await replyTable.locator("tbody tr").first().locator("td").nth(1).textContent(),String(accepted));
+            const pairTable = selected.getByRole("table", {name:"Eligible follow-up pairs and gains among initial misses"});
+            const freePairs = reading.stats.paired.free;
+            assert.equal(await pairTable.locator("tbody tr").nth(1).locator("td").nth(2).textContent(), String(freePairs.scheduled - freePairs.eligible));
+            assert.equal(await selected.locator(".evidence blockquote").first().textContent(), reading.example.question);
+            await selected.getByRole("button", { name: "Less detail", exact: true }).click();
+            assert.equal(await selected.locator(".wording").textContent(), reading.less);
+        }
+        await page.locator("#theme").click();
+        assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme !== "dark");
+        await page.setViewportSize({ width: 390, height: 820 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        assert.deepEqual(failures, []);
+        await context.close();
+    }
+    const page = await browser.newPage({ viewport: { width: 850, height: 900 }, reducedMotion: "reduce" });
+    const svg = await readFile(new URL("docs/diagrams/map.svg", root), "utf8");
+    await page.setContent("<style>body{margin:0}svg{display:block;width:100%}</style>" + svg);
+    const labels = await page.locator("svg text").evaluateAll(elements => elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom, text: element.textContent, size: parseFloat(getComputedStyle(element).fontSize) };
+    }));
+    for (let i = 0; i < labels.length; i++) {
+        const a = labels[i];
+        assert(a.size >= 14 && a.x >= 0 && a.right <= 850, a.text);
+        for (const b of labels.slice(i + 1))
+            assert(a.x >= b.right || b.x >= a.right || a.y >= b.bottom || b.y >= a.bottom, a.text + " overlaps " + b.text);
+    }
+    if (capture)
+        await page.locator("svg").screenshot({ path: picture("map-850.png"), animations: "disabled" });
+    console.log("Verified the worked example in light and dark, every case, the phone layout and the route map at 850 pixels.");
+}
+finally {
+    await browser.close();
+}

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Before You Share contributors
+# SPDX-License-Identifier: Apache-2.0
+__pycache__/
+*.pyc
+.record.lock
+build/
+out/
+node_modules/
+.ruff_cache/
