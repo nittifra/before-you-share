@@ -1,0 +1,9 @@
+<!-- SPDX-FileCopyrightText: 2026 Before You Share contributors
+     SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="95" height="23" viewBox="0 0 95 23" role="img">
+<title>CI · workflow</title>
+<rect width="95" height="23" rx="5" fill="#373737"/>
+<text x="13.5" y="15.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#ffffff">CI</text>
+<path d="M27 4v15" stroke="#646363"/>
+<text x="61" y="15.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#ffffff">workflow</text>
+</svg>

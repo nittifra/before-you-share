@@ -1,0 +1,9 @@
+<!-- SPDX-FileCopyrightText: 2026 Before You Share contributors
+     SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="23" viewBox="0 0 146 23" role="img">
+<title>Licence · Apache-2.0</title>
+<rect width="146" height="23" rx="5" fill="#373737"/>
+<text x="30" y="15.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#ffffff">Licence</text>
+<path d="M60 4v15" stroke="#646363"/>
+<text x="103" y="15.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#ffffff">Apache-2.0</text>
+</svg>

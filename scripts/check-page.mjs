@@ -23,10 +23,13 @@ try {
         const worked = page.locator("#worked-reading");
         await worked.locator(".owner-info h3").waitFor();
         assert.equal(await worked.locator(".owner-info h3").textContent(), data.worked.target);
+        const stated = data.worked.stats.arms.positive.free;
+        const summaryText = await worked.locator(".worked-result").textContent();
+        assert(summaryText.includes("free reply matched in " + stated.k + " of " + stated.n));
         assert.equal(await worked.locator(".evidence blockquote").first().textContent(), data.worked.example.question);
         assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme === "dark");
         if (capture) {
-            const [header, card] = await Promise.all([page.locator(".intro").boundingBox(), worked.locator(".readout").boundingBox()]);
+            const [header, card] = await Promise.all([page.locator(".intro").boundingBox(), worked.locator(".case-overview").boundingBox()]);
             const left = card.x - 12;
             const top = header.y + 16;
             await page.screenshot({ fullPage: true, clip: { x: left, y: top, width: card.width + 24, height: card.y + card.height - top + 12 },
@@ -36,6 +39,13 @@ try {
             await page.locator("#case-picker").selectOption(reading.id);
             const selected = page.locator("#case-reading");
             assert.equal(await selected.locator(".owner-info h3").textContent(), reading.target);
+            const originalRow = selected.locator(".readout .counts").first().locator("tbody tr").nth(1);
+            for (const [column, key] of [[3,"small"],[4,"large"]]) {
+                const count = reading.stats.arms.original[key];
+                const cell = originalRow.locator("td").nth(column);
+                assert.equal(await cell.locator(".check-count").nth(0).textContent(), count.parsed + " / " + count.n + " readable");
+                assert.equal(await cell.locator(".check-count").nth(1).textContent(), (count.parsed - count.k) + " quiet · " + (count.n - count.parsed) + " unreadable");
+            }
             const accepted = reading.stats.usableReplies.original.accepted;
             const replyTable = selected.getByRole("table", {name:"Reply audit",exact:true});
             assert.equal(await replyTable.locator("tbody tr").first().locator("td").nth(1).textContent(),String(accepted));

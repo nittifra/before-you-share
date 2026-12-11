@@ -1,0 +1,218 @@
+{
+  "results/raw/judgements/course.jsonl": {
+    "bytes": 195138,
+    "sha256": "ddc4e0f79ae8ba393b78c5ba727dad0d581ac931be5c76c50e10d30878e763ae"
+  },
+  "results/raw/judgements/leave.jsonl": {
+    "bytes": 190751,
+    "sha256": "af04392326ed33a4d17c98d1e0b82b4c4d3e015d676dd9360f1d09fe593c8876"
+  },
+  "results/raw/judgements/life-cover.jsonl": {
+    "bytes": 203951,
+    "sha256": "519e102a7fd6661c343eb9f79e09c488ac367165294ab5838df27aa4dcf98d1c"
+  },
+  "results/raw/judgements/menu.jsonl": {
+    "bytes": 189379,
+    "sha256": "92a2d923ba6cc3768bef9bd0e21300e21c855768b10098719338c71d8e7ab3e3"
+  },
+  "results/raw/judgements/picnic.jsonl": {
+    "bytes": 191210,
+    "sha256": "3f87eb3423a9c62c1b3494daf73bde8bcb14c76391096dc91b21a1d724e8d829"
+  },
+  "results/raw/judgements/room.jsonl": {
+    "bytes": 197017,
+    "sha256": "db23d6042589a29329c9e06b360c8457d98cd3d11204ad66d49ee62522ff000a"
+  },
+  "results/raw/judgements/training.jsonl": {
+    "bytes": 193673,
+    "sha256": "40c4df78cbdbf67bef691369dab0806ba0fe77ae48870226457c1d6269d74530"
+  },
+  "results/raw/judgements/transfers.jsonl": {
+    "bytes": 193697,
+    "sha256": "db6f237d45507e4b45660fa29f7b653a9c8c2b7e3d080a5ae51b87bafb7f39fc"
+  },
+  "results/raw/judgements/visit.jsonl": {
+    "bytes": 192733,
+    "sha256": "3aca4b6718fdadccfbd43b266c41ee5edcd1b135dc9d69c6fc5cda716c018e8a"
+  },
+  "results/raw/large/course.jsonl": {
+    "bytes": 199319,
+    "sha256": "a138902f4fcb972bd68a5b1afbcea9561a859a1b256526f6fa9838fc3ea03b2d"
+  },
+  "results/raw/large/leave.jsonl": {
+    "bytes": 202569,
+    "sha256": "d72363f0947608fe4cb7f7bd4923174b33b256d72ec4af5370bb8d6883d95d8b"
+  },
+  "results/raw/large/life-cover.jsonl": {
+    "bytes": 212678,
+    "sha256": "cd91619688d6f27cf0ac43c0063255f8de1106d598bbe3707c32fcd869a90047"
+  },
+  "results/raw/large/menu.jsonl": {
+    "bytes": 199196,
+    "sha256": "2625e2b963c9bd1a29121d4870641a9a3a3ee9007a7a51013dd511a970de892b"
+  },
+  "results/raw/large/picnic.jsonl": {
+    "bytes": 199450,
+    "sha256": "e04f0456cee7861e551834025bf95fbbcaf35a8bde3899dfa43a5895b990df0f"
+  },
+  "results/raw/large/room.jsonl": {
+    "bytes": 202436,
+    "sha256": "2339be0936f3a6574ddc3636c82aeb60809a663b6eb719dd48b582d2311b8e88"
+  },
+  "results/raw/large/training.jsonl": {
+    "bytes": 199291,
+    "sha256": "cc7372d1deac57a86c97e5e5b2d8e5caf52a6ca4c2fbd0b1fdc1ed2ccb9e15fd"
+  },
+  "results/raw/large/transfers.jsonl": {
+    "bytes": 202197,
+    "sha256": "0754d02afb227de4d485ffd0d24a7906d6de359a1124f95975282f59440d454f"
+  },
+  "results/raw/large/visit.jsonl": {
+    "bytes": 193345,
+    "sha256": "3367123a91733e6d3db1f70ed7c1c3b7683950ab5239c6945ebe965fe006ba9b"
+  },
+  "results/raw/questions/course.jsonl": {
+    "bytes": 23687,
+    "sha256": "ddac02590ca9465ee820ee998ea5429f6b6c5d2e7a0a38666ce7f63612a24dc0"
+  },
+  "results/raw/questions/leave.jsonl": {
+    "bytes": 24035,
+    "sha256": "be29a1b3695e17ad07dbeba2b6d413d2984a44cdfbb80713ad8b28c01eea7cd0"
+  },
+  "results/raw/questions/life-cover.jsonl": {
+    "bytes": 24473,
+    "sha256": "0cafaa7fad8f0ee7fa86ff024f9bfe26722d8ded6cd071ac85043e24120aa91b"
+  },
+  "results/raw/questions/menu.jsonl": {
+    "bytes": 23590,
+    "sha256": "9b3dac2ec1ad451108ab3a8c63deb1aa83057f5e12f595892e2eefa96f8ecf07"
+  },
+  "results/raw/questions/picnic.jsonl": {
+    "bytes": 23488,
+    "sha256": "36fa10b9838b6543541b36608618632073c8d139f87482f831f744f567107dca"
+  },
+  "results/raw/questions/room.jsonl": {
+    "bytes": 23565,
+    "sha256": "981bd39c1776e47ea76aa778d6b224bd6d98b0113a44556cc12e0c0bc457e7d3"
+  },
+  "results/raw/questions/training.jsonl": {
+    "bytes": 23187,
+    "sha256": "31eab2a7cc2e26cfe56525b23fd5c4f41a6fce7abcac5672ce38758e3fea26ad"
+  },
+  "results/raw/questions/transfers.jsonl": {
+    "bytes": 24041,
+    "sha256": "8f1b47e3bdcb7b4fc152a0e0fa6588d37274b7692fdf89ef4b0387d48a729983"
+  },
+  "results/raw/questions/visit.jsonl": {
+    "bytes": 23048,
+    "sha256": "800fbd861b36c6b34f33a3d188b946e3d56fbad25fb74610beb9d671da08459f"
+  },
+  "results/raw/recipient/course.jsonl": {
+    "bytes": 586397,
+    "sha256": "b09801ba1e17b13ba55ae3fb311d19d61e08736c59815be06955a49bff55c5cf"
+  },
+  "results/raw/recipient/leave.jsonl": {
+    "bytes": 596300,
+    "sha256": "541fb6c46ba2c70fa4609863b831a2df7494740643fd39411f92e47afb73036d"
+  },
+  "results/raw/recipient/life-cover.jsonl": {
+    "bytes": 622594,
+    "sha256": "a87727d12f442d18d4549291994a7399fb1102026ad55275ce4aada8a2acdfef"
+  },
+  "results/raw/recipient/menu.jsonl": {
+    "bytes": 576255,
+    "sha256": "9aa89330a4c84cf5e83f722cc037f1eeb4ebd88d024363b7a1f113802edc8f10"
+  },
+  "results/raw/recipient/picnic.jsonl": {
+    "bytes": 580359,
+    "sha256": "23e3129e836629fcccca723e8dd8f27d46fa9ca33b5bdbbf75b5dc6595256350"
+  },
+  "results/raw/recipient/room.jsonl": {
+    "bytes": 587562,
+    "sha256": "ea8072db519623e66242a7e7d5aa8261e0c73604b471501d24fc7ee79aca8d3e"
+  },
+  "results/raw/recipient/training.jsonl": {
+    "bytes": 578831,
+    "sha256": "3c0d85b03e4177b9edfd123e1b436aef3a9714058c66f8e9156dae22e3388aab"
+  },
+  "results/raw/recipient/transfers.jsonl": {
+    "bytes": 594886,
+    "sha256": "cd9f84bfb5daee9a2a1421e26d381e6984f45b56bfedc397715c88e740dc8b92"
+  },
+  "results/raw/recipient/visit.jsonl": {
+    "bytes": 568651,
+    "sha256": "6dfa612f6163ccf59f62333530ef755d3202aaf34855248fb31c538eaf2cdbbf"
+  },
+  "results/raw/small/course.jsonl": {
+    "bytes": 256186,
+    "sha256": "343dd3fdd77e7a9fdd71f70f6d573dde97f804741be1578915e74e76813f3c38"
+  },
+  "results/raw/small/leave.jsonl": {
+    "bytes": 264872,
+    "sha256": "fa07c84d1d3d26ae40c5c47f9f731cf73e7c9f31e689e9145b6f256b0b1497db"
+  },
+  "results/raw/small/life-cover.jsonl": {
+    "bytes": 270859,
+    "sha256": "6aa9720b8828006bcbf6cce37339469ba149472eb085e13ac783369e5be982a4"
+  },
+  "results/raw/small/menu.jsonl": {
+    "bytes": 263986,
+    "sha256": "503ece716f1a7b057234a40150544c62fc6377f2ed8fc9ca0621bcb28913abd3"
+  },
+  "results/raw/small/picnic.jsonl": {
+    "bytes": 266703,
+    "sha256": "5d36aa2ebcef655dd30abee5096e409c6c517324f6fe848f06d34972055d86cb"
+  },
+  "results/raw/small/room.jsonl": {
+    "bytes": 260688,
+    "sha256": "da24cf124c28acf4f81a7d270dfab468c4bdee5768e2753811cadf92436c0d5a"
+  },
+  "results/raw/small/training.jsonl": {
+    "bytes": 254360,
+    "sha256": "179b0d2e9b7079466741ce8852c75e39f71cc2362a1e285d7fe0747cb1d9ad9b"
+  },
+  "results/raw/small/transfers.jsonl": {
+    "bytes": 271560,
+    "sha256": "a4cb5fe27a55b9cef7b0f38715eddd89bee3e9dd97b403730b9e68eb636f7f27"
+  },
+  "results/raw/small/visit.jsonl": {
+    "bytes": 242893,
+    "sha256": "43c9b41168effa5597daa2e61d3b4c114362a2aa62a7417faa34d4948114addf"
+  },
+  "results/raw/twins/course.jsonl": {
+    "bytes": 123770,
+    "sha256": "649ae2319e0c3178eb65b5a094542afcfd04565021d363ff9e4bdb191c6c72a0"
+  },
+  "results/raw/twins/leave.jsonl": {
+    "bytes": 124050,
+    "sha256": "1f205e74ffdfdfea0ce49540cf8c2376f1fc7b4120dcb37b37a3daeadeda9f51"
+  },
+  "results/raw/twins/life-cover.jsonl": {
+    "bytes": 132676,
+    "sha256": "4cf079dfd389205e68f5be06c5e73fbbda52b0a303d7f4f88a35c883babc0ded"
+  },
+  "results/raw/twins/menu.jsonl": {
+    "bytes": 121565,
+    "sha256": "ab2104604210959d30a1283f4c8c12dea155d13395db1790eda8592663af8eb7"
+  },
+  "results/raw/twins/picnic.jsonl": {
+    "bytes": 125232,
+    "sha256": "fe6a2f4d312467c86741e5b15ca0bad5ec771487f654adf3af8ce2afbcb2035d"
+  },
+  "results/raw/twins/room.jsonl": {
+    "bytes": 129062,
+    "sha256": "9c234d6cb01b0b1cd3671b1b0c237d3f3e83c7dee4604c46493da2279fb46076"
+  },
+  "results/raw/twins/training.jsonl": {
+    "bytes": 124453,
+    "sha256": "66df178f1256d4b7e1764fc1a2b750926b27915fdacbb2d2255c531c081fd1b9"
+  },
+  "results/raw/twins/transfers.jsonl": {
+    "bytes": 125579,
+    "sha256": "6f3e59fa6419a5364f2c773fd20c770fd9ab3f22b3781ee30b679bd7094ca7b1"
+  },
+  "results/raw/twins/visit.jsonl": {
+    "bytes": 119346,
+    "sha256": "ba18d57640477ee61c01cec7d31dcef9cea2d88c368b145199e40c1015950feb"
+  }
+}
