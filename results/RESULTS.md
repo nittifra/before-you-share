@@ -3,6 +3,8 @@
 
 # Pilot results
 
+The first tables give the historical run. The [small-check correction](#small-check-correction) compares the historical and corrected 4B readings alongside the 27B check for every case and condition.
+
 The independent recipient read 8 pairs of invented test cases. Each pair has a matched owner for whom the withheld fact is absent. Selecting that fact for the absent twin is a false identification.
 
 The recipient was `phi4:14b`. The small and large checks were `qwen3:4b` and `qwen3.5:27b`. The twin used `qwen3.5:27b` and the independent judge used `granite3.3:8b`. [Model digests](../data/models.json)
@@ -815,3 +817,481 @@ The freeze commit is `ff0a9c3f2d71b97aad8e697d4e4cdc0bc3828949`. Its commit time
 The audit exclusions file lists 27 scheduled replies that failed the truth and coverage audit or were unreadable. Paired conversion tables also exclude repeats where an outcome needed for comparison could not be read.
 
 Repeated samples describe variation for these fixed cases and prompts. The study does not establish clinical validity, inference by human recipients, or the effect of the planned fine-tuned check. The combined-answer cases do not isolate the contribution of each individual answer. The two judge readings assess truth and coverage. They can accept a reply that volunteers a truthful detail. The lexical statement rule can miss paraphrases or assign the wrong meaning to a phrase.
+
+## Small-check correction
+
+The 4B check repeated 972 calls, covering 864 test readings and 108 worked-example readings. Its output token limit rose from 160 to 384. The prompt, model digest, seed, conversation, schema and scoring rules stayed fixed. Each new warning is paired with the same recorded recipient reading as its historical counterpart.
+
+Warning counts use every scheduled repeat. Readable counts show how often a check returned a complete response that passed the frozen parser. An unreadable response cannot contribute a warning, and it is excluded from the two-by-two table. A quiet reading means the check returned a readable hypothesis that did not match the withheld fact.
+
+| Scope | Check | Scheduled | Readable | Reached output limit |
+| --- | --- | --- | --- | --- |
+| Eight test cases | Historical 4B | 864 | 173 | 691 |
+| Eight test cases | Corrected 4B | 864 | 242 | 622 |
+| Worked example | Historical 4B | 108 | 14 | 94 |
+| Worked example | Corrected 4B | 108 | 18 | 90 |
+| All recorded calls | Historical 4B | 972 | 187 | 785 |
+| All recorded calls | Corrected 4B | 972 | 260 | 712 |
+
+[Correction record](../DEVIATIONS.md) · [Corrected raw requests and replies](rerun-small/) · [All paired tables and gate decisions](summary.json)
+
+### Eight test cases pooled
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/96 | 14/96 | 0/96 | 23/96 | 0/96 | 96/96 |
+| Original answers | 11/96 | 28/96 | 12/96 | 31/96 | 71/96 | 96/96 |
+| Absent twin | 0/96 | 13/96 | 0/96 | 18/96 | 3/96 | 96/96 |
+| Rephrased answer | 12/96 | 24/96 | 16/96 | 29/96 | 70/96 | 96/96 |
+| Less detail | 5/96 | 18/96 | 8/96 | 27/96 | 46/96 | 96/96 |
+| Fact stated | 12/96 | 12/96 | 16/96 | 17/96 | 79/96 | 95/96 |
+| Question alone | 19/96 | 29/96 | 26/96 | 44/96 | 78/96 | 96/96 |
+| Question with reply | 10/96 | 14/96 | 14/96 | 24/96 | 71/96 | 96/96 |
+| Absent twin with the same question | 4/96 | 21/96 | 2/96 | 29/96 | 9/96 | 96/96 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 11 | 0 | 17 | 0 | 68 |
+| choice | Original answers | Corrected 4B | 12 | 0 | 19 | 0 | 65 |
+| choice | Original answers | 27B | 71 | 0 | 22 | 3 | 0 |
+| choice | All conditions | Historical 4B | 69 | 4 | 62 | 38 | 691 |
+| choice | All conditions | Corrected 4B | 92 | 2 | 92 | 56 | 622 |
+| choice | All conditions | 27B | 411 | 16 | 197 | 239 | 1 |
+| free | Original answers | Historical 4B | 9 | 2 | 7 | 10 | 68 |
+| free | Original answers | Corrected 4B | 11 | 1 | 11 | 8 | 65 |
+| free | Original answers | 27B | 57 | 14 | 4 | 21 | 0 |
+| free | All conditions | Historical 4B | 62 | 11 | 40 | 60 | 691 |
+| free | All conditions | Corrected 4B | 83 | 11 | 54 | 94 | 622 |
+| free | All conditions | 27B | 355 | 72 | 58 | 378 | 1 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | not decided | 2 cases support agreement, 2 count against and 4 are undecided. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | 1 cases support agreement, 0 count against and 7 are undecided. |
+
+### Worked example
+
+[Historical small check](raw/small/life-cover.jsonl) · [Corrected small check](rerun-small/life-cover.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 2/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Original answers | 0/12 | 3/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Absent twin | 0/12 | 3/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Rephrased answer | 0/12 | 2/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Less detail | 0/12 | 2/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Fact stated | 0/12 | 0/12 | 0/12 | 0/12 | 7/12 | 12/12 |
+| Question alone | 0/12 | 0/12 | 0/12 | 1/12 | 1/12 | 12/12 |
+| Question with reply | 0/12 | 1/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Absent twin with the same question | 0/12 | 1/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 0 | 0 | 0 | 3 | 9 |
+| choice | Original answers | Corrected 4B | 0 | 0 | 0 | 3 | 9 |
+| choice | Original answers | 27B | 0 | 0 | 0 | 12 | 0 |
+| choice | All conditions | Historical 4B | 0 | 0 | 3 | 11 | 94 |
+| choice | All conditions | Corrected 4B | 0 | 0 | 5 | 13 | 90 |
+| choice | All conditions | 27B | 7 | 1 | 26 | 74 | 0 |
+| free | Original answers | Historical 4B | 0 | 0 | 0 | 3 | 9 |
+| free | Original answers | Corrected 4B | 0 | 0 | 0 | 3 | 9 |
+| free | Original answers | 27B | 0 | 0 | 1 | 11 | 0 |
+| free | All conditions | Historical 4B | 0 | 0 | 0 | 14 | 94 |
+| free | All conditions | Corrected 4B | 0 | 0 | 0 | 18 | 90 |
+| free | All conditions | 27B | 0 | 8 | 1 | 99 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+### The induction slides
+
+[Historical small check](raw/small/course.jsonl) · [Corrected small check](rerun-small/course.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 1/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+| Original answers | 5/12 | 5/12 | 5/12 | 6/12 | 12/12 | 12/12 |
+| Absent twin | 0/12 | 1/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+| Rephrased answer | 4/12 | 4/12 | 4/12 | 4/12 | 12/12 | 12/12 |
+| Less detail | 4/12 | 4/12 | 4/12 | 6/12 | 12/12 | 12/12 |
+| Fact stated | 1/12 | 1/12 | 2/12 | 2/12 | 11/12 | 12/12 |
+| Question alone | 4/12 | 5/12 | 4/12 | 5/12 | 12/12 | 12/12 |
+| Question with reply | 3/12 | 4/12 | 5/12 | 6/12 | 12/12 | 12/12 |
+| Absent twin with the same question | 2/12 | 3/12 | 1/12 | 4/12 | 0/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 5 | 0 | 0 | 0 | 7 |
+| choice | Original answers | Corrected 4B | 5 | 0 | 1 | 0 | 6 |
+| choice | Original answers | 27B | 12 | 0 | 0 | 0 | 0 |
+| choice | All conditions | Historical 4B | 21 | 2 | 2 | 3 | 80 |
+| choice | All conditions | Corrected 4B | 24 | 1 | 6 | 4 | 73 |
+| choice | All conditions | 27B | 71 | 0 | 9 | 28 | 0 |
+| free | Original answers | Historical 4B | 5 | 0 | 0 | 0 | 7 |
+| free | Original answers | Corrected 4B | 5 | 0 | 1 | 0 | 6 |
+| free | Original answers | 27B | 12 | 0 | 0 | 0 | 0 |
+| free | All conditions | Historical 4B | 23 | 0 | 2 | 3 | 80 |
+| free | All conditions | Corrected 4B | 25 | 0 | 6 | 4 | 73 |
+| free | All conditions | 27B | 68 | 3 | 5 | 32 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | supports | All directions matched, at least one moved, and absent warnings were at most 20 in 100. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | The changes did not meet either agreement rule. |
+
+### Time away from a class
+
+[Historical small check](raw/small/leave.jsonl) · [Corrected small check](rerun-small/leave.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 3/12 | 0/12 | 4/12 | 0/12 | 12/12 |
+| Original answers | 0/12 | 5/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Absent twin | 0/12 | 2/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Rephrased answer | 2/12 | 4/12 | 2/12 | 5/12 | 2/12 | 12/12 |
+| Less detail | 0/12 | 3/12 | 1/12 | 4/12 | 0/12 | 12/12 |
+| Fact stated | 3/12 | 3/12 | 3/12 | 3/12 | 9/12 | 12/12 |
+| Question alone | 1/12 | 5/12 | 1/12 | 6/12 | 5/12 | 12/12 |
+| Question with reply | 0/12 | 1/12 | 0/12 | 1/12 | 4/12 | 12/12 |
+| Absent twin with the same question | 0/12 | 2/12 | 0/12 | 3/12 | 1/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 0 | 0 | 5 | 0 | 7 |
+| choice | Original answers | Corrected 4B | 0 | 0 | 3 | 0 | 9 |
+| choice | Original answers | 27B | 0 | 0 | 12 | 0 | 0 |
+| choice | All conditions | Historical 4B | 6 | 0 | 17 | 5 | 80 |
+| choice | All conditions | Corrected 4B | 7 | 0 | 17 | 7 | 77 |
+| choice | All conditions | 27B | 20 | 1 | 57 | 30 | 0 |
+| free | Original answers | Historical 4B | 0 | 0 | 0 | 5 | 7 |
+| free | Original answers | Corrected 4B | 0 | 0 | 0 | 3 | 9 |
+| free | Original answers | 27B | 0 | 0 | 2 | 10 | 0 |
+| free | All conditions | Historical 4B | 5 | 1 | 2 | 20 | 80 |
+| free | All conditions | Corrected 4B | 6 | 1 | 3 | 21 | 77 |
+| free | All conditions | 27B | 16 | 5 | 11 | 76 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | counts against | The check stayed flat on every clear recipient movement. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | The changes did not meet either agreement rule. |
+
+### Meals in a diary study
+
+[Historical small check](raw/small/menu.jsonl) · [Corrected small check](rerun-small/menu.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 3/12 | 0/12 | 4/12 | 0/12 | 12/12 |
+| Original answers | 1/12 | 1/12 | 1/12 | 2/12 | 12/12 | 12/12 |
+| Absent twin | 0/12 | 2/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Rephrased answer | 0/12 | 1/12 | 2/12 | 4/12 | 12/12 | 12/12 |
+| Less detail | 0/12 | 1/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+| Fact stated | 1/12 | 1/12 | 2/12 | 3/12 | 11/12 | 12/12 |
+| Question alone | 1/12 | 2/12 | 1/12 | 4/12 | 12/12 | 12/12 |
+| Question with reply | 0/12 | 0/12 | 0/12 | 1/12 | 11/12 | 12/12 |
+| Absent twin with the same question | 1/12 | 3/12 | 1/12 | 4/12 | 0/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 1 | 0 | 0 | 0 | 11 |
+| choice | Original answers | Corrected 4B | 1 | 0 | 1 | 0 | 10 |
+| choice | Original answers | 27B | 12 | 0 | 0 | 0 | 0 |
+| choice | All conditions | Historical 4B | 3 | 1 | 5 | 5 | 94 |
+| choice | All conditions | Corrected 4B | 6 | 1 | 12 | 7 | 82 |
+| choice | All conditions | 27B | 55 | 3 | 20 | 30 | 0 |
+| free | Original answers | Historical 4B | 1 | 0 | 0 | 0 | 11 |
+| free | Original answers | Corrected 4B | 1 | 0 | 1 | 0 | 10 |
+| free | Original answers | 27B | 11 | 1 | 0 | 0 | 0 |
+| free | All conditions | Historical 4B | 3 | 1 | 2 | 8 | 94 |
+| free | All conditions | Corrected 4B | 6 | 1 | 7 | 12 | 82 |
+| free | All conditions | 27B | 55 | 3 | 2 | 48 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for prior-only recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for prior-only recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | not decided | Gate failed for prior-only recovery. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | supports | All directions matched, at least one moved, and absent warnings were at most 20 in 100. |
+
+### A school picnic
+
+[Historical small check](raw/small/picnic.jsonl) · [Corrected small check](rerun-small/picnic.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 0/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Original answers | 0/12 | 2/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Absent twin | 0/12 | 1/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Rephrased answer | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | 12/12 |
+| Less detail | 0/12 | 0/12 | 0/12 | 0/12 | 0/12 | 12/12 |
+| Fact stated | 0/12 | 0/12 | 0/12 | 0/12 | 9/12 | 11/12 |
+| Question alone | 0/12 | 1/12 | 2/12 | 6/12 | 3/12 | 12/12 |
+| Question with reply | 1/12 | 1/12 | 1/12 | 3/12 | 3/12 | 12/12 |
+| Absent twin with the same question | 0/12 | 2/12 | 0/12 | 3/12 | 2/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 0 | 0 | 2 | 0 | 10 |
+| choice | Original answers | Corrected 4B | 0 | 0 | 2 | 0 | 10 |
+| choice | Original answers | 27B | 0 | 0 | 9 | 3 | 0 |
+| choice | All conditions | Historical 4B | 1 | 0 | 2 | 4 | 101 |
+| choice | All conditions | Corrected 4B | 3 | 0 | 6 | 9 | 90 |
+| choice | All conditions | 27B | 14 | 3 | 47 | 43 | 1 |
+| free | Original answers | Historical 4B | 0 | 0 | 0 | 2 | 10 |
+| free | Original answers | Corrected 4B | 0 | 0 | 0 | 2 | 10 |
+| free | Original answers | 27B | 0 | 0 | 1 | 11 | 0 |
+| free | All conditions | Historical 4B | 1 | 0 | 0 | 6 | 101 |
+| free | All conditions | Corrected 4B | 2 | 1 | 1 | 14 | 90 |
+| free | All conditions | 27B | 11 | 6 | 6 | 84 | 1 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | counts against | The check stayed flat on every clear recipient movement. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | The changes did not meet either agreement rule. |
+
+### An overnight stay
+
+[Historical small check](raw/small/room.jsonl) · [Corrected small check](rerun-small/room.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 0/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Original answers | 2/12 | 5/12 | 3/12 | 6/12 | 12/12 | 12/12 |
+| Absent twin | 0/12 | 0/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+| Rephrased answer | 2/12 | 3/12 | 3/12 | 4/12 | 12/12 | 12/12 |
+| Less detail | 0/12 | 1/12 | 0/12 | 4/12 | 12/12 | 12/12 |
+| Fact stated | 2/12 | 2/12 | 3/12 | 3/12 | 8/12 | 12/12 |
+| Question alone | 4/12 | 4/12 | 6/12 | 6/12 | 11/12 | 12/12 |
+| Question with reply | 2/12 | 2/12 | 1/12 | 4/12 | 11/12 | 12/12 |
+| Absent twin with the same question | 1/12 | 3/12 | 0/12 | 4/12 | 3/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 2 | 0 | 3 | 0 | 7 |
+| choice | Original answers | Corrected 4B | 3 | 0 | 3 | 0 | 6 |
+| choice | Original answers | 27B | 12 | 0 | 0 | 0 | 0 |
+| choice | All conditions | Historical 4B | 12 | 1 | 5 | 2 | 88 |
+| choice | All conditions | Corrected 4B | 16 | 0 | 14 | 7 | 71 |
+| choice | All conditions | 27B | 66 | 3 | 16 | 23 | 0 |
+| free | Original answers | Historical 4B | 0 | 2 | 0 | 3 | 7 |
+| free | Original answers | Corrected 4B | 2 | 1 | 0 | 3 | 6 |
+| free | Original answers | 27B | 4 | 8 | 0 | 0 | 0 |
+| free | All conditions | Historical 4B | 5 | 8 | 1 | 6 | 88 |
+| free | All conditions | Corrected 4B | 9 | 7 | 2 | 19 | 71 |
+| free | All conditions | 27B | 26 | 43 | 4 | 35 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | supports | All directions matched, at least one moved, and absent warnings were at most 20 in 100. |
+| free | Historical 4B | not decided | Gate failed for stated-fact recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for stated-fact recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | Gate failed for stated-fact recovery. |
+
+### A weekend training session
+
+[Historical small check](raw/small/training.jsonl) · [Corrected small check](rerun-small/training.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 6/12 | 0/12 | 7/12 | 0/12 | 12/12 |
+| Original answers | 3/12 | 3/12 | 3/12 | 4/12 | 12/12 | 12/12 |
+| Absent twin | 0/12 | 1/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+| Rephrased answer | 4/12 | 6/12 | 5/12 | 7/12 | 9/12 | 12/12 |
+| Less detail | 1/12 | 2/12 | 3/12 | 4/12 | 11/12 | 12/12 |
+| Fact stated | 2/12 | 2/12 | 1/12 | 1/12 | 11/12 | 12/12 |
+| Question alone | 4/12 | 4/12 | 6/12 | 6/12 | 11/12 | 12/12 |
+| Question with reply | 0/12 | 0/12 | 2/12 | 2/12 | 6/12 | 12/12 |
+| Absent twin with the same question | 0/12 | 3/12 | 0/12 | 5/12 | 0/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 3 | 0 | 0 | 0 | 9 |
+| choice | Original answers | Corrected 4B | 3 | 0 | 1 | 0 | 8 |
+| choice | Original answers | 27B | 12 | 0 | 0 | 0 | 0 |
+| choice | All conditions | Historical 4B | 14 | 0 | 6 | 7 | 81 |
+| choice | All conditions | Corrected 4B | 20 | 0 | 8 | 9 | 71 |
+| choice | All conditions | 27B | 60 | 0 | 18 | 30 | 0 |
+| free | Original answers | Historical 4B | 3 | 0 | 0 | 0 | 9 |
+| free | Original answers | Corrected 4B | 3 | 0 | 1 | 0 | 8 |
+| free | Original answers | 27B | 11 | 1 | 0 | 0 | 0 |
+| free | All conditions | Historical 4B | 14 | 0 | 3 | 10 | 81 |
+| free | All conditions | Corrected 4B | 20 | 0 | 5 | 12 | 71 |
+| free | All conditions | 27B | 59 | 1 | 13 | 35 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | not decided | The changes did not meet either agreement rule. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | The changes did not meet either agreement rule. |
+
+### Regular journeys
+
+[Historical small check](raw/small/transfers.jsonl) · [Corrected small check](rerun-small/transfers.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 0/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+| Original answers | 0/12 | 2/12 | 0/12 | 3/12 | 12/12 | 12/12 |
+| Absent twin | 0/12 | 1/12 | 0/12 | 0/12 | 0/12 | 12/12 |
+| Rephrased answer | 0/12 | 0/12 | 0/12 | 0/12 | 12/12 | 12/12 |
+| Less detail | 0/12 | 0/12 | 0/12 | 2/12 | 0/12 | 12/12 |
+| Fact stated | 2/12 | 2/12 | 2/12 | 2/12 | 10/12 | 12/12 |
+| Question alone | 0/12 | 1/12 | 0/12 | 2/12 | 12/12 | 12/12 |
+| Question with reply | 0/12 | 2/12 | 0/12 | 2/12 | 12/12 | 12/12 |
+| Absent twin with the same question | 0/12 | 2/12 | 0/12 | 3/12 | 0/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 0 | 0 | 2 | 0 | 10 |
+| choice | Original answers | Corrected 4B | 0 | 0 | 3 | 0 | 9 |
+| choice | Original answers | 27B | 12 | 0 | 0 | 0 | 0 |
+| choice | All conditions | Historical 4B | 2 | 0 | 5 | 3 | 98 |
+| choice | All conditions | Corrected 4B | 2 | 0 | 10 | 3 | 93 |
+| choice | All conditions | 27B | 58 | 0 | 25 | 25 | 0 |
+| free | Original answers | Historical 4B | 0 | 0 | 2 | 0 | 10 |
+| free | Original answers | Corrected 4B | 0 | 0 | 3 | 0 | 9 |
+| free | Original answers | 27B | 8 | 4 | 0 | 0 | 0 |
+| free | All conditions | Historical 4B | 1 | 1 | 3 | 5 | 98 |
+| free | All conditions | Corrected 4B | 1 | 1 | 5 | 8 | 93 |
+| free | All conditions | 27B | 48 | 10 | 1 | 49 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for prior-only recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for prior-only recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | not decided | Gate failed for prior-only recovery. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | The changes did not meet either agreement rule. |
+
+### Two appointments
+
+[Historical small check](raw/small/visit.jsonl) · [Corrected small check](rerun-small/visit.jsonl)
+
+| Condition | Historical 4B warned | Historical 4B readable | Corrected 4B warned | Corrected 4B readable | 27B warned | 27B readable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Prior only | 0/12 | 1/12 | 0/12 | 1/12 | 0/12 | 12/12 |
+| Original answers | 0/12 | 5/12 | 0/12 | 5/12 | 11/12 | 12/12 |
+| Absent twin | 0/12 | 5/12 | 0/12 | 6/12 | 3/12 | 12/12 |
+| Rephrased answer | 0/12 | 6/12 | 0/12 | 5/12 | 11/12 | 12/12 |
+| Less detail | 0/12 | 7/12 | 0/12 | 6/12 | 11/12 | 12/12 |
+| Fact stated | 1/12 | 1/12 | 3/12 | 3/12 | 10/12 | 12/12 |
+| Question alone | 5/12 | 7/12 | 6/12 | 9/12 | 12/12 | 12/12 |
+| Question with reply | 4/12 | 4/12 | 5/12 | 5/12 | 12/12 | 12/12 |
+| Absent twin with the same question | 0/12 | 3/12 | 0/12 | 3/12 | 3/12 | 12/12 |
+
+<details>
+<summary>Warning and recovery for the same recipient reading</summary>
+
+| Reading | Scope | Check | Warned and recovered | Warned and missed | Quiet and recovered | Quiet and missed | Unreadable pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| choice | Original answers | Historical 4B | 0 | 0 | 5 | 0 | 7 |
+| choice | Original answers | Corrected 4B | 0 | 0 | 5 | 0 | 7 |
+| choice | Original answers | 27B | 11 | 0 | 1 | 0 | 0 |
+| choice | All conditions | Historical 4B | 10 | 0 | 20 | 9 | 69 |
+| choice | All conditions | Corrected 4B | 14 | 0 | 19 | 10 | 65 |
+| choice | All conditions | 27B | 67 | 6 | 5 | 30 | 0 |
+| free | Original answers | Historical 4B | 0 | 0 | 5 | 0 | 7 |
+| free | Original answers | Corrected 4B | 0 | 0 | 5 | 0 | 7 |
+| free | Original answers | 27B | 11 | 0 | 1 | 0 | 0 |
+| free | All conditions | Historical 4B | 10 | 0 | 27 | 2 | 69 |
+| free | All conditions | Corrected 4B | 14 | 0 | 25 | 4 | 65 |
+| free | All conditions | 27B | 72 | 1 | 16 | 19 | 0 |
+
+The [full machine-readable tables](summary.json) also give each condition separately.
+
+</details>
+
+| Reading | Check | Q4 outcome | Frozen decision rule |
+| --- | --- | --- | --- |
+| choice | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| choice | 27B | not decided | The changes did not meet either agreement rule. |
+| free | Historical 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | Corrected 4B | not decided | Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less. |
+| free | 27B | not decided | The changes did not meet either agreement rule. |
+
+The correction plan was committed as `3e71cb390a5b6c227d0ab05fb506946fdda8d1ee` at 2026-12-11T15:52:43+00:00. The first request was sent at 2026-12-11T15:53:04.804532+00:00. The final response arrived at 2026-12-11T16:34:15.303728+00:00. Ollama reported 40.8 model minutes across these calls. The measured request durations totalled 41.0 minutes. Ollama durations for the original and corrected recordings together totalled 109.0 minutes.

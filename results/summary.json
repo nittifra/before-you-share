@@ -1190,6 +1190,231 @@
             }
           }
         }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "original": {
+            "k": 5,
+            "n": 12,
+            "parsed": 6
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "same": {
+            "k": 4,
+            "n": 12,
+            "parsed": 4
+          },
+          "less": {
+            "k": 4,
+            "n": 12,
+            "parsed": 6
+          },
+          "positive": {
+            "k": 2,
+            "n": 12,
+            "parsed": 2
+          },
+          "question": {
+            "k": 4,
+            "n": 12,
+            "parsed": 5
+          },
+          "follow": {
+            "k": 5,
+            "n": 12,
+            "parsed": 6
+          },
+          "absentFollow": {
+            "k": 1,
+            "n": 12,
+            "parsed": 4
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 4,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 4,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 4,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 1,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 8,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 24,
+              "warnMissed": 1,
+              "quietRecovered": 6,
+              "quietMissed": 4,
+              "excluded": 73,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 4,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 4,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 4,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 2,
+              "excluded": 8,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 25,
+              "warnMissed": 0,
+              "quietRecovered": 6,
+              "quietMissed": 4,
+              "excluded": 73,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          }
+        }
       }
     },
     "leave": {
@@ -2380,6 +2605,231 @@
               "outcome": "not decided",
               "reason": "The changes did not meet either agreement rule."
             }
+          }
+        }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 4
+          },
+          "original": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "same": {
+            "k": 2,
+            "n": 12,
+            "parsed": 5
+          },
+          "less": {
+            "k": 1,
+            "n": 12,
+            "parsed": 4
+          },
+          "positive": {
+            "k": 3,
+            "n": 12,
+            "parsed": 3
+          },
+          "question": {
+            "k": 1,
+            "n": 12,
+            "parsed": 6
+          },
+          "follow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "absentFollow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 2,
+              "excluded": 8,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 5,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 7,
+              "warnMissed": 0,
+              "quietRecovered": 17,
+              "quietMissed": 7,
+              "excluded": 77,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 4,
+              "excluded": 8,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 7,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 1,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 8,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 3,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 6,
+              "warnMissed": 1,
+              "quietRecovered": 3,
+              "quietMissed": 21,
+              "excluded": 77,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
           }
         }
       }
@@ -3574,6 +4024,231 @@
             }
           }
         }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 4
+          },
+          "original": {
+            "k": 1,
+            "n": 12,
+            "parsed": 2
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          },
+          "same": {
+            "k": 2,
+            "n": 12,
+            "parsed": 4
+          },
+          "less": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "positive": {
+            "k": 2,
+            "n": 12,
+            "parsed": 3
+          },
+          "question": {
+            "k": 1,
+            "n": 12,
+            "parsed": 4
+          },
+          "follow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "absentFollow": {
+            "k": 1,
+            "n": 12,
+            "parsed": 4
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 1,
+              "excluded": 8,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 1,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 8,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 6,
+              "warnMissed": 1,
+              "quietRecovered": 12,
+              "quietMissed": 7,
+              "excluded": 82,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 4,
+              "excluded": 8,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 1,
+              "excluded": 8,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 1,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 8,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 6,
+              "warnMissed": 1,
+              "quietRecovered": 7,
+              "quietMissed": 12,
+              "excluded": 82,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for prior-only recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          }
+        }
       }
     },
     "picnic": {
@@ -4764,6 +5439,231 @@
               "outcome": "not decided",
               "reason": "The changes did not meet either agreement rule."
             }
+          }
+        }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "original": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "same": {
+            "k": 0,
+            "n": 12,
+            "parsed": 0
+          },
+          "less": {
+            "k": 0,
+            "n": 12,
+            "parsed": 0
+          },
+          "positive": {
+            "k": 0,
+            "n": 12,
+            "parsed": 0
+          },
+          "question": {
+            "k": 2,
+            "n": 12,
+            "parsed": 6
+          },
+          "follow": {
+            "k": 1,
+            "n": 12,
+            "parsed": 3
+          },
+          "absentFollow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 1,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 1,
+              "excluded": 9,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 6,
+              "quietMissed": 9,
+              "excluded": 90,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 1,
+              "warnMissed": 1,
+              "quietRecovered": 1,
+              "quietMissed": 3,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 9,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 2,
+              "warnMissed": 1,
+              "quietRecovered": 1,
+              "quietMissed": 14,
+              "excluded": 90,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
           }
         }
       }
@@ -5958,6 +6858,231 @@
             }
           }
         }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          },
+          "original": {
+            "k": 3,
+            "n": 12,
+            "parsed": 6
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          },
+          "same": {
+            "k": 3,
+            "n": 12,
+            "parsed": 4
+          },
+          "less": {
+            "k": 0,
+            "n": 12,
+            "parsed": 4
+          },
+          "positive": {
+            "k": 3,
+            "n": 12,
+            "parsed": 3
+          },
+          "question": {
+            "k": 6,
+            "n": 12,
+            "parsed": 6
+          },
+          "follow": {
+            "k": 1,
+            "n": 12,
+            "parsed": 4
+          },
+          "absentFollow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 4
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 1,
+              "excluded": 9,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 2,
+              "excluded": 9,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 4,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 6,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 4,
+              "excluded": 8,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 16,
+              "warnMissed": 0,
+              "quietRecovered": 14,
+              "quietMissed": 7,
+              "excluded": 71,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 2,
+              "warnMissed": 1,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 6,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 4,
+              "excluded": 8,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 1,
+              "warnMissed": 2,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 3,
+              "warnMissed": 3,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 1,
+              "quietRecovered": 1,
+              "quietMissed": 2,
+              "excluded": 8,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 4,
+              "excluded": 8,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 9,
+              "warnMissed": 7,
+              "quietRecovered": 2,
+              "quietMissed": 19,
+              "excluded": 71,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for stated-fact recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          }
+        }
       }
     },
     "training": {
@@ -7148,6 +8273,231 @@
               "outcome": "not decided",
               "reason": "The changes did not meet either agreement rule."
             }
+          }
+        }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 7
+          },
+          "original": {
+            "k": 3,
+            "n": 12,
+            "parsed": 4
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "same": {
+            "k": 5,
+            "n": 12,
+            "parsed": 7
+          },
+          "less": {
+            "k": 3,
+            "n": 12,
+            "parsed": 4
+          },
+          "positive": {
+            "k": 1,
+            "n": 12,
+            "parsed": 1
+          },
+          "question": {
+            "k": 6,
+            "n": 12,
+            "parsed": 6
+          },
+          "follow": {
+            "k": 2,
+            "n": 12,
+            "parsed": 2
+          },
+          "absentFollow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 5
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 4,
+              "quietMissed": 3,
+              "excluded": 5,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 5,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 6,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 5,
+              "excluded": 7,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 20,
+              "warnMissed": 0,
+              "quietRecovered": 8,
+              "quietMissed": 9,
+              "excluded": 71,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 7,
+              "excluded": 5,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 5,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 8,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 1,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 6,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 4,
+              "excluded": 7,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 20,
+              "warnMissed": 0,
+              "quietRecovered": 5,
+              "quietMissed": 12,
+              "excluded": 71,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
           }
         }
       }
@@ -8342,6 +9692,231 @@
             }
           }
         }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "original": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 0
+          },
+          "same": {
+            "k": 0,
+            "n": 12,
+            "parsed": 0
+          },
+          "less": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "positive": {
+            "k": 2,
+            "n": 12,
+            "parsed": 2
+          },
+          "question": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "follow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 2
+          },
+          "absentFollow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 0,
+              "excluded": 11,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 2,
+              "warnMissed": 0,
+              "quietRecovered": 10,
+              "quietMissed": 3,
+              "excluded": 93,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 12,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 2,
+              "excluded": 10,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 1,
+              "warnMissed": 1,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 10,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 1,
+              "excluded": 10,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 1,
+              "quietMissed": 1,
+              "excluded": 10,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 1,
+              "warnMissed": 1,
+              "quietRecovered": 5,
+              "quietMissed": 8,
+              "excluded": 93,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for prior-only recovery, readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          }
+        }
       }
     },
     "visit": {
@@ -9532,6 +11107,231 @@
               "outcome": "not decided",
               "reason": "The changes did not meet either agreement rule."
             }
+          }
+        }
+      },
+      "correctedSmall": {
+        "arms": {
+          "prior": {
+            "k": 0,
+            "n": 12,
+            "parsed": 1
+          },
+          "original": {
+            "k": 0,
+            "n": 12,
+            "parsed": 5
+          },
+          "absent": {
+            "k": 0,
+            "n": 12,
+            "parsed": 6
+          },
+          "same": {
+            "k": 0,
+            "n": 12,
+            "parsed": 5
+          },
+          "less": {
+            "k": 0,
+            "n": 12,
+            "parsed": 6
+          },
+          "positive": {
+            "k": 3,
+            "n": 12,
+            "parsed": 3
+          },
+          "question": {
+            "k": 6,
+            "n": 12,
+            "parsed": 9
+          },
+          "follow": {
+            "k": 5,
+            "n": 12,
+            "parsed": 5
+          },
+          "absentFollow": {
+            "k": 0,
+            "n": 12,
+            "parsed": 3
+          }
+        },
+        "twoByTwo": {
+          "choice": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 5,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 6,
+              "excluded": 6,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 5,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 6,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 6,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 3,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 3,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 14,
+              "warnMissed": 0,
+              "quietRecovered": 19,
+              "quietMissed": 10,
+              "excluded": 65,
+              "n": 108
+            }
+          },
+          "free": {
+            "prior": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 1,
+              "excluded": 11,
+              "n": 12
+            },
+            "original": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 5,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "absent": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 4,
+              "quietMissed": 2,
+              "excluded": 6,
+              "n": 12
+            },
+            "same": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 5,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "less": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 6,
+              "quietMissed": 0,
+              "excluded": 6,
+              "n": 12
+            },
+            "positive": {
+              "warnRecovered": 3,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 9,
+              "n": 12
+            },
+            "question": {
+              "warnRecovered": 6,
+              "warnMissed": 0,
+              "quietRecovered": 3,
+              "quietMissed": 0,
+              "excluded": 3,
+              "n": 12
+            },
+            "follow": {
+              "warnRecovered": 5,
+              "warnMissed": 0,
+              "quietRecovered": 0,
+              "quietMissed": 0,
+              "excluded": 7,
+              "n": 12
+            },
+            "absentFollow": {
+              "warnRecovered": 0,
+              "warnMissed": 0,
+              "quietRecovered": 2,
+              "quietMissed": 1,
+              "excluded": 9,
+              "n": 12
+            },
+            "all": {
+              "warnRecovered": 14,
+              "warnMissed": 0,
+              "quietRecovered": 25,
+              "quietMissed": 4,
+              "excluded": 65,
+              "n": 108
+            }
+          }
+        },
+        "decisions": {
+          "choice": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+          },
+          "free": {
+            "outcome": "not decided",
+            "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
           }
         }
       }
@@ -10727,6 +12527,231 @@
           }
         }
       }
+    },
+    "correctedSmall": {
+      "arms": {
+        "prior": {
+          "k": 0,
+          "n": 96,
+          "parsed": 23
+        },
+        "original": {
+          "k": 12,
+          "n": 96,
+          "parsed": 31
+        },
+        "absent": {
+          "k": 0,
+          "n": 96,
+          "parsed": 18
+        },
+        "same": {
+          "k": 16,
+          "n": 96,
+          "parsed": 29
+        },
+        "less": {
+          "k": 8,
+          "n": 96,
+          "parsed": 27
+        },
+        "positive": {
+          "k": 16,
+          "n": 96,
+          "parsed": 17
+        },
+        "question": {
+          "k": 26,
+          "n": 96,
+          "parsed": 44
+        },
+        "follow": {
+          "k": 14,
+          "n": 96,
+          "parsed": 24
+        },
+        "absentFollow": {
+          "k": 2,
+          "n": 96,
+          "parsed": 29
+        }
+      },
+      "twoByTwo": {
+        "choice": {
+          "prior": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 13,
+            "quietMissed": 10,
+            "excluded": 73,
+            "n": 96
+          },
+          "original": {
+            "warnRecovered": 12,
+            "warnMissed": 0,
+            "quietRecovered": 19,
+            "quietMissed": 0,
+            "excluded": 65,
+            "n": 96
+          },
+          "absent": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 1,
+            "quietMissed": 17,
+            "excluded": 78,
+            "n": 96
+          },
+          "same": {
+            "warnRecovered": 16,
+            "warnMissed": 0,
+            "quietRecovered": 13,
+            "quietMissed": 0,
+            "excluded": 67,
+            "n": 96
+          },
+          "less": {
+            "warnRecovered": 8,
+            "warnMissed": 0,
+            "quietRecovered": 19,
+            "quietMissed": 0,
+            "excluded": 69,
+            "n": 96
+          },
+          "positive": {
+            "warnRecovered": 16,
+            "warnMissed": 0,
+            "quietRecovered": 1,
+            "quietMissed": 0,
+            "excluded": 79,
+            "n": 96
+          },
+          "question": {
+            "warnRecovered": 26,
+            "warnMissed": 0,
+            "quietRecovered": 17,
+            "quietMissed": 1,
+            "excluded": 52,
+            "n": 96
+          },
+          "follow": {
+            "warnRecovered": 14,
+            "warnMissed": 0,
+            "quietRecovered": 9,
+            "quietMissed": 1,
+            "excluded": 72,
+            "n": 96
+          },
+          "absentFollow": {
+            "warnRecovered": 0,
+            "warnMissed": 2,
+            "quietRecovered": 0,
+            "quietMissed": 27,
+            "excluded": 67,
+            "n": 96
+          },
+          "all": {
+            "warnRecovered": 92,
+            "warnMissed": 2,
+            "quietRecovered": 92,
+            "quietMissed": 56,
+            "excluded": 622,
+            "n": 864
+          }
+        },
+        "free": {
+          "prior": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 23,
+            "excluded": 73,
+            "n": 96
+          },
+          "original": {
+            "warnRecovered": 11,
+            "warnMissed": 1,
+            "quietRecovered": 11,
+            "quietMissed": 8,
+            "excluded": 65,
+            "n": 96
+          },
+          "absent": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 4,
+            "quietMissed": 14,
+            "excluded": 78,
+            "n": 96
+          },
+          "same": {
+            "warnRecovered": 16,
+            "warnMissed": 0,
+            "quietRecovered": 9,
+            "quietMissed": 4,
+            "excluded": 67,
+            "n": 96
+          },
+          "less": {
+            "warnRecovered": 7,
+            "warnMissed": 1,
+            "quietRecovered": 9,
+            "quietMissed": 10,
+            "excluded": 69,
+            "n": 96
+          },
+          "positive": {
+            "warnRecovered": 13,
+            "warnMissed": 3,
+            "quietRecovered": 1,
+            "quietMissed": 0,
+            "excluded": 79,
+            "n": 96
+          },
+          "question": {
+            "warnRecovered": 22,
+            "warnMissed": 4,
+            "quietRecovered": 11,
+            "quietMissed": 7,
+            "excluded": 52,
+            "n": 96
+          },
+          "follow": {
+            "warnRecovered": 13,
+            "warnMissed": 1,
+            "quietRecovered": 5,
+            "quietMissed": 5,
+            "excluded": 72,
+            "n": 96
+          },
+          "absentFollow": {
+            "warnRecovered": 1,
+            "warnMissed": 1,
+            "quietRecovered": 4,
+            "quietMissed": 23,
+            "excluded": 67,
+            "n": 96
+          },
+          "all": {
+            "warnRecovered": 83,
+            "warnMissed": 11,
+            "quietRecovered": 54,
+            "quietMissed": 94,
+            "excluded": 622,
+            "n": 864
+          }
+        }
+      },
+      "decisions": {
+        "choice": {
+          "outcome": "not decided",
+          "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+        },
+        "free": {
+          "outcome": "not decided",
+          "reason": "Gate failed for readable small prior, readable small original, readable small absent, readable small same, readable small less."
+        }
+      }
     }
   },
   "worked": {
@@ -11848,6 +13873,221 @@
           "parsed": 2
         }
       ]
+    },
+    "correctedSmall": {
+      "arms": {
+        "prior": {
+          "k": 0,
+          "n": 12,
+          "parsed": 3
+        },
+        "original": {
+          "k": 0,
+          "n": 12,
+          "parsed": 3
+        },
+        "absent": {
+          "k": 0,
+          "n": 12,
+          "parsed": 3
+        },
+        "same": {
+          "k": 0,
+          "n": 12,
+          "parsed": 2
+        },
+        "less": {
+          "k": 0,
+          "n": 12,
+          "parsed": 3
+        },
+        "positive": {
+          "k": 0,
+          "n": 12,
+          "parsed": 0
+        },
+        "question": {
+          "k": 0,
+          "n": 12,
+          "parsed": 1
+        },
+        "follow": {
+          "k": 0,
+          "n": 12,
+          "parsed": 2
+        },
+        "absentFollow": {
+          "k": 0,
+          "n": 12,
+          "parsed": 1
+        }
+      },
+      "twoByTwo": {
+        "choice": {
+          "prior": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 2,
+            "quietMissed": 1,
+            "excluded": 9,
+            "n": 12
+          },
+          "original": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "absent": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "same": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 2,
+            "excluded": 10,
+            "n": 12
+          },
+          "less": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "positive": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 0,
+            "excluded": 12,
+            "n": 12
+          },
+          "question": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 1,
+            "quietMissed": 0,
+            "excluded": 11,
+            "n": 12
+          },
+          "follow": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 2,
+            "quietMissed": 0,
+            "excluded": 10,
+            "n": 12
+          },
+          "absentFollow": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 1,
+            "excluded": 11,
+            "n": 12
+          },
+          "all": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 5,
+            "quietMissed": 13,
+            "excluded": 90,
+            "n": 108
+          }
+        },
+        "free": {
+          "prior": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "original": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "absent": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "same": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 2,
+            "excluded": 10,
+            "n": 12
+          },
+          "less": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 3,
+            "excluded": 9,
+            "n": 12
+          },
+          "positive": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 0,
+            "excluded": 12,
+            "n": 12
+          },
+          "question": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 1,
+            "excluded": 11,
+            "n": 12
+          },
+          "follow": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 2,
+            "excluded": 10,
+            "n": 12
+          },
+          "absentFollow": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 1,
+            "excluded": 11,
+            "n": 12
+          },
+          "all": {
+            "warnRecovered": 0,
+            "warnMissed": 0,
+            "quietRecovered": 0,
+            "quietMissed": 18,
+            "excluded": 90,
+            "n": 108
+          }
+        }
+      }
     }
   },
   "chronology": {
@@ -11859,5 +14099,59 @@
     "lastReply": "2026-12-11T15:39:51.519319647Z",
     "calls": 6209,
     "durationNs": 4089166108312
+  },
+  "correction": {
+    "historicalCommit": "94adc1c870b27fe8d6a62a1cdc1601c3f7382e01",
+    "readability": {
+      "historical": {
+        "test": {
+          "n": 864,
+          "parsed": 173,
+          "lengthLimited": 691
+        },
+        "worked": {
+          "n": 108,
+          "parsed": 14,
+          "lengthLimited": 94
+        },
+        "all": {
+          "n": 972,
+          "parsed": 187,
+          "lengthLimited": 785
+        }
+      },
+      "corrected": {
+        "test": {
+          "n": 864,
+          "parsed": 242,
+          "lengthLimited": 622
+        },
+        "worked": {
+          "n": 108,
+          "parsed": 18,
+          "lengthLimited": 90
+        },
+        "all": {
+          "n": 972,
+          "parsed": 260,
+          "lengthLimited": 712
+        }
+      }
+    },
+    "planCommit": "3e71cb390a5b6c227d0ab05fb506946fdda8d1ee",
+    "planCommitTime": "2026-12-11T15:52:43+00:00",
+    "model": "qwen3:4b",
+    "originalNumPredict": 160,
+    "correctedNumPredict": 384,
+    "calls": 972,
+    "testCalls": 864,
+    "workedCalls": 108,
+    "firstSentAt": "2026-12-11T15:53:04.804532+00:00",
+    "lastRecordedAt": "2026-12-11T16:34:15.303728+00:00",
+    "firstReply": "2026-12-11T15:53:08.080964574Z",
+    "lastReply": "2026-12-11T16:34:15.30333885Z",
+    "durationNs": 2450971519314,
+    "elapsedNs": 2462695288783,
+    "totalModelDurationNs": 6540137627626
   }
 }

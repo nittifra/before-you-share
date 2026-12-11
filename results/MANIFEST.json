@@ -214,5 +214,41 @@
   "results/raw/twins/visit.jsonl": {
     "bytes": 119346,
     "sha256": "ba18d57640477ee61c01cec7d31dcef9cea2d88c368b145199e40c1015950feb"
+  },
+  "results/rerun-small/course.jsonl": {
+    "bytes": 395520,
+    "sha256": "d804044965030e19a131cc27dfbbff90b81f2cd76ac756293aa103c77afcb540"
+  },
+  "results/rerun-small/leave.jsonl": {
+    "bytes": 409696,
+    "sha256": "a5eb4261c1179bcee5438df5b466c8e0e54652c31770d679b1d9cbaede9810c0"
+  },
+  "results/rerun-small/life-cover.jsonl": {
+    "bytes": 423547,
+    "sha256": "787c3b500cb0edadd92e6306b4f1fd06e11cc0dbc0236a473318a2cd9b3ec52e"
+  },
+  "results/rerun-small/menu.jsonl": {
+    "bytes": 413679,
+    "sha256": "3af019860b79e7aff935b949aa5e1996e27f16b81fdce9a4831e7afb06fe69ed"
+  },
+  "results/rerun-small/picnic.jsonl": {
+    "bytes": 419537,
+    "sha256": "2dda7b99c1579db36a2e4543a7cd022ba2f0cbb814da51faafcf9e2328aca6eb"
+  },
+  "results/rerun-small/room.jsonl": {
+    "bytes": 399892,
+    "sha256": "2b831abd8f191b37060ba0e252b54bd0051069e7fccc8f7894602bd140048f43"
+  },
+  "results/rerun-small/training.jsonl": {
+    "bytes": 386675,
+    "sha256": "a882b3ea37c213da049e057be6dc3bf3f3c575412c973653f657ba005070c51b"
+  },
+  "results/rerun-small/transfers.jsonl": {
+    "bytes": 431000,
+    "sha256": "b72613d01f0f0d1340e1906f43f5dfb059cef7564c4ed41c92a2accf1d62ebb3"
+  },
+  "results/rerun-small/visit.jsonl": {
+    "bytes": 365201,
+    "sha256": "7d069c6103d3c98fe52bdb8f4466733c777bd126d4f7556378dbb06f92007aca"
   }
 }

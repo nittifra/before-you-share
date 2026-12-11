@@ -20,28 +20,42 @@ try {
         const failures = [];
         page.on("pageerror", error => failures.push(error.message));
         await page.goto(base.toString());
-        const worked = page.locator("#worked-reading");
-        await worked.locator(".owner-info h3").waitFor();
-        assert.equal(await worked.locator(".owner-info h3").textContent(), data.worked.target);
-        const stated = data.worked.stats.arms.positive.free;
-        const summaryText = await worked.locator(".worked-result").textContent();
-        assert(summaryText.includes("free reply matched in " + stated.k + " of " + stated.n));
-        assert.equal(await worked.locator(".evidence blockquote").first().textContent(), data.worked.example.question);
+        const pilot = page.locator("#pilot-reading");
+        const main = pilot.getByRole("table", {name: "Test case findings"});
+        await main.waitFor();
+        for (const [i, arm] of ["prior", "original", "absent"].entries()) {
+            const item = data.pooled.arms[arm];
+            const row = main.locator("tbody tr").nth(i);
+            for (const [column, measure] of [[1,"choice"], [2,"free"]]) {
+                assert.equal(await row.locator("td").nth(column).textContent(), item[measure].k + " of " + item[measure].n);
+            }
+        }
+        const story = page.locator("#worked-highlight");
+        assert.equal(await story.locator("blockquote").textContent(), data.worked.example.question);
+        const workedSummary = await story.textContent();
+        for (const phrase of ["0 of 12 runs", "abnormal scan 7 times","breast biopsy result 5 times","8 of 12 runs","6 of 12","1 of 12","genetic risk alone"]) {
+            assert(workedSummary.includes(phrase),phrase);
+        }
+        assert(workedSummary.includes(data.worked.example.answer));
         assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme === "dark");
         if (capture) {
-            const [header, card] = await Promise.all([page.locator(".intro").boundingBox(), worked.locator(".case-overview").boundingBox()]);
+            const [header, card] = await Promise.all([page.locator(".pilot-intro").boundingBox(), story.locator(".worked-story").boundingBox()]);
             const left = card.x - 12;
             const top = header.y + 16;
             await page.screenshot({ fullPage: true, clip: { x: left, y: top, width: card.width + 24, height: card.y + card.height - top + 12 },
                 path: picture("worked-" + colorScheme + ".png"), animations: "disabled" });
         }
+        await page.locator(".worked-details > summary").click();
+        const worked = page.locator("#worked-reading");
+        assert.equal(await worked.locator(".owner-info h3").textContent(), data.worked.target);
+        assert.equal(await worked.locator(".evidence blockquote").first().textContent(), data.worked.example.question);
         for (const reading of data.cases) {
             await page.locator("#case-picker").selectOption(reading.id);
             const selected = page.locator("#case-reading");
             assert.equal(await selected.locator(".owner-info h3").textContent(), reading.target);
             const originalRow = selected.locator(".readout .counts").first().locator("tbody tr").nth(1);
-            for (const [column, key] of [[3,"small"],[4,"large"]]) {
-                const count = reading.stats.arms.original[key];
+            for (const [column, key] of [[3,"small"],[4,"correctedSmall"],[5,"large"]]) {
+                const count = key === "correctedSmall" ? reading.stats.correctedSmall.arms.original : reading.stats.arms.original[key];
                 const cell = originalRow.locator("td").nth(column);
                 assert.equal(await cell.locator(".check-count").nth(0).textContent(), count.parsed + " / " + count.n + " readable");
                 assert.equal(await cell.locator(".check-count").nth(1).textContent(), (count.parsed - count.k) + " quiet · " + (count.n - count.parsed) + " unreadable");
@@ -78,7 +92,7 @@ try {
     }
     if (capture)
         await page.locator("svg").screenshot({ path: picture("map-850.png"), animations: "disabled" });
-    console.log("Verified the worked example in light and dark, every case, the phone layout and the route map at 850 pixels.");
+    console.log("Verified pilot-first findings and the worked example in light and dark, every case, the phone layout and the route map at 850 pixels.");
 }
 finally {
     await browser.close();

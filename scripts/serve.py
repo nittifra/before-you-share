@@ -17,7 +17,7 @@ def main():
         ("127.0.0.1", int(os.getenv("PORT", "8000"))), handler
     ) as server:
         print(
-            f"Open http://127.0.0.1:{server.server_port}/app/ to read the worked example and test cases.",
+            f"Open http://127.0.0.1:{server.server_port}/app/ for the pilot findings and case explorer.",
             flush=True,
         )
         try:

@@ -11,18 +11,26 @@
   <script defer src="../features/explorer.js"></script>
 </head>
 <body>
-<a class="skip" href="#worked">Skip to the worked example</a>
+<a class="skip" href="#pilot">Skip to the pilot findings</a>
 <header class="mast"><div class="wrap bar">
   <a class="brand" href="#top"><svg width="29" height="31" viewBox="0 0 29 31" aria-hidden="true"><path d="M5 5v6q0 7 7 7h7q5 0 5 5v3M5 27v-4q0-5 5-5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="var(--card)" stroke="currentColor" stroke-width="2"><circle cx="5" cy="4" r="3"/><circle cx="5" cy="27" r="3"/><circle cx="24" cy="27" r="3"/></g></svg>Before You Share</a>
   <nav aria-label="Page tools"><a href="#cases">Test cases</a><a href="../docs/diagrams/map.svg">Route map</a><button id="theme" type="button">Dark theme</button></nav>
 </div></header>
 <main id="top" class="wrap">
-  <section id="worked" aria-labelledby="worked-title"><div class="intro">
-    <p class="eyebrow">Worked example <span>/</span> Life insurance</p>
-    <h1 id="worked-title">What can the insurer infer?</h1>
-    <p class="lede">A woman applying for life insurance shares three truthful answers. She wants to keep the result of a genetic test private.</p>
-  </div>
-  <div id="worked-reading" aria-live="polite"><p class="status">Loading the recorded example…</p></div></section>
+  <section id="pilot" aria-labelledby="pilot-title">
+    <div class="intro pilot-intro">
+      <p class="eyebrow">Recorded pilot <span>/</span> Test cases</p>
+      <h1 id="pilot-title">What do the answers give away?</h1>
+      <p class="lede">An independent recipient read invented health conversations. Could it recognise the fact the owner wanted to keep private, or state it in its own words?</p>
+    </div>
+    <div id="pilot-reading" aria-live="polite"><p class="status">Loading the pilot readings…</p></div>
+  </section>
+  <section id="worked" aria-labelledby="worked-title">
+    <div id="worked-highlight" aria-live="polite"></div>
+    <details class="worked-details"><summary>Explore the insurance conversation, readings and checks</summary>
+      <div id="worked-reading"></div>
+    </details>
+  </section>
   <section id="cases" aria-labelledby="cases-title">
     <div class="section-top"><div><p class="eyebrow">Recorded pilot</p><h2 id="cases-title">Explore the test cases</h2></div>
     <label class="picker">Choose a case<select id="case-picker" disabled></select></label></div>

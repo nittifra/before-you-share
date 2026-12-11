@@ -27,5 +27,6 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: reuse lint
       - run: python scripts/build-page.py
-      - run: ./run.sh
+      - name: Verify the historical recording and corrected small check offline
+        run: ./run.sh
       - run: python scripts/build-map.py --check
