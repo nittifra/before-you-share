@@ -3,7 +3,7 @@
 version = 1
 
 [[annotations]]
-path = ["data/test/**", "data/worked/**", "results/raw/**", "results/*.json"]
+path = ["data/test/**", "data/worked/**", "results/raw/**", "results/rerun-small/**", "results/*.json"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Before You Share contributors"
 SPDX-License-Identifier = "CC0-1.0"
