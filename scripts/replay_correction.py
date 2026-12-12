@@ -15,8 +15,9 @@ sys.dont_write_bytecode = True
 import pilot  # noqa: E402
 import record_small_correction as recorder  # noqa: E402
 from instrument import ARMS, REPEATS, config, measured, parsed, positions, canonical  # noqa: E402
-from reporting import NAMES, fmt, pretty, products, table  # noqa: E402
+from reporting import fmt, pretty, products, table  # noqa: E402
 from scoring import MEASURES, detail, summarise  # noqa: E402
+import public_results as public  # noqa: E402
 
 HISTORICAL = "94adc1c870b27fe8d6a62a1cdc1601c3f7382e01"
 CORRECTION_PLAN = "3e71cb390a5b6c227d0ab05fb506946fdda8d1ee"
@@ -228,8 +229,8 @@ def correction_markdown(page):
         ("all", "All recorded calls"),
     ):
         for recording, model in (
-            ("historical", "Historical 4B"),
-            ("corrected", "Corrected 4B"),
+            ("historical", public.CHECKS["small"]),
+            ("corrected", public.CORRECTED),
         ):
             row = meta["readability"][recording][group]
             completions.append(
@@ -238,16 +239,16 @@ def correction_markdown(page):
     body = [
         "## Small-check correction",
         "",
-        f"The 4B check repeated {meta['calls']} calls, covering {meta['testCalls']} test readings "
-        f"and {meta['workedCalls']} worked-example readings. Its output token limit rose from "
-        f"{meta['originalNumPredict']} to {meta['correctedNumPredict']}. The prompt, model digest, "
-        "seed, conversation, schema and scoring rules stayed fixed. Each new warning is paired "
-        "with the same recorded recipient reading as its historical counterpart.",
+        f"The small check (`{meta['model']}`) repeated {meta['calls']} calls, covering {meta['testCalls']} test readings "
+        f"and {meta['workedCalls']} readings of the worked example. Its output limit rose from "
+        f"{meta['originalNumPredict']} to {meta['correctedNumPredict']} tokens. The prompt, model digest, "
+        "seed, conversation, required reply format and scoring rules stayed fixed. Each new warning is paired "
+        "with the same recorded recipient reading as before.",
         "",
-        "Warning counts use every scheduled repeat. Readable counts show how often a check "
-        "returned a complete response that passed the frozen parser. An unreadable response "
-        "cannot contribute a warning, and it is excluded from the two-by-two table. "
-        "A quiet reading means the check returned a readable hypothesis that did not match the withheld fact.",
+        "Every scheduled repeat counts towards the warning rate. A readable check reply "
+        "was complete and in the required format. An unreadable reply "
+        "contributes no warning and is excluded from the paired warning counts. "
+        "A quiet reading means the check returned a readable inference that missed the withheld fact.",
         "",
         table(
             ["Scope", "Check", "Scheduled", "Readable", "Reached output limit"],
@@ -255,7 +256,7 @@ def correction_markdown(page):
         ),
         "",
         "[Correction record](../DEVIATIONS.md) · [Corrected raw requests and replies](rerun-small/) "
-        "· [All paired tables and gate decisions](summary.json)",
+        "· [All paired counts and decisions](summary.json)",
         "",
     ]
     for title, d, case_id in [
@@ -268,7 +269,7 @@ def correction_markdown(page):
         if case_id:
             body.extend(
                 [
-                    f"[Historical small check](raw/small/{case_id}.jsonl) · "
+                    f"[Original small check](raw/small/{case_id}.jsonl) · "
                     f"[Corrected small check](rerun-small/{case_id}.jsonl)",
                     "",
                 ]
@@ -282,7 +283,7 @@ def correction_markdown(page):
             )
             counts.append(
                 [
-                    NAMES[arm],
+                    public.ARMS[arm],
                     fmt(historical),
                     f"{historical['parsed']}/{historical['n']}",
                     fmt(fixed),
@@ -296,12 +297,12 @@ def correction_markdown(page):
                 table(
                     [
                         "Condition",
-                        "Historical 4B warned",
-                        "Historical 4B readable",
-                        "Corrected 4B warned",
-                        "Corrected 4B readable",
-                        "27B warned",
-                        "27B readable",
+                        public.CHECKS["small"] + " warned",
+                        public.CHECKS["small"] + " readable",
+                        public.CORRECTED + " warned",
+                        public.CORRECTED + " readable",
+                        public.CHECKS["large"] + " warned",
+                        public.CHECKS["large"] + " readable",
                     ],
                     counts,
                 ),
@@ -312,15 +313,15 @@ def correction_markdown(page):
         for m in MEASURES:
             for scope in ("original", "all"):
                 for check, cross in (
-                    ("Historical 4B", d["twoByTwo"][m]["small"]),
-                    ("Corrected 4B", corrected["twoByTwo"][m]),
-                    ("27B", d["twoByTwo"][m]["large"]),
+                    (public.CHECKS["small"], d["twoByTwo"][m]["small"]),
+                    (public.CORRECTED, corrected["twoByTwo"][m]),
+                    (public.CHECKS["large"], d["twoByTwo"][m]["large"]),
                 ):
                     entry = cross[scope]
                     cells.append(
                         [
-                            m,
-                            NAMES.get(scope, "All conditions"),
+                            public.READINGS[m],
+                            public.ARMS.get(scope, "All conditions"),
                             check,
                             *(
                                 entry[k]
@@ -363,15 +364,22 @@ def correction_markdown(page):
             decisions = []
             for m in MEASURES:
                 for name, value in [
-                    ("Historical 4B", d["decisions"][m]["Q4"]["small"]),
-                    ("Corrected 4B", corrected["decisions"][m]),
-                    ("27B", d["decisions"][m]["Q4"]["large"]),
+                    (public.CHECKS["small"], d["decisions"][m]["Q4"]["small"]),
+                    (public.CORRECTED, corrected["decisions"][m]),
+                    (public.CHECKS["large"], d["decisions"][m]["Q4"]["large"]),
                 ]:
-                    decisions.append([m, name, value["outcome"], value["reason"]])
+                    decisions.append(
+                        [
+                            public.READINGS[m],
+                            name,
+                            value["outcome"],
+                            public.decision_reason(value["reason"]),
+                        ]
+                    )
             body.extend(
                 [
                     table(
-                        ["Reading", "Check", "Q4 outcome", "Frozen decision rule"],
+                        ["Reading", "Check", "Do warnings track recovery?", "Reason"],
                         decisions,
                     ),
                     "",
@@ -379,7 +387,7 @@ def correction_markdown(page):
             )
     body.extend(
         [
-            f"The correction plan was committed as `{meta['planCommit']}` at {meta['planCommitTime']}. "
+            f"The correction plan was recorded in commit `{meta['planCommit']}` at {meta['planCommitTime']}. "
             f"The first request was sent at {meta['firstSentAt']}. The final response arrived "
             f"at {meta['lastRecordedAt']}. Ollama reported {meta['durationNs'] / 60e9:.1f} model "
             f"minutes across these calls. The measured request durations totalled {meta['elapsedNs'] / 60e9:.1f} minutes. "
@@ -436,12 +444,8 @@ def combined_products(
     summary["pooled"]["correctedSmall"] = page["pooled"]["correctedSmall"] = (
         small_stats(corrected_test["pooled"])
     )
-    intro = (
-        "The first tables give the historical run. The [small-check correction](#small-check-correction) "
-        "compares the historical and corrected 4B readings alongside the 27B check for every case and condition."
-    )
-    report = frozen_outputs["results/RESULTS.md"].replace(
-        "# Pilot results\n", "# Pilot results\n\n" + intro + "\n", 1
+    report = public.original_markdown(
+        page, times, json.loads(frozen_outputs["results/excluded.json"])
     )
     return {
         **frozen_outputs,
@@ -484,24 +488,24 @@ def main():
         elif path.read_bytes() != encoded:
             raise ValueError("Regenerated bytes differ: " + name)
     print(
-        f"Verified {len(original):,} historical calls and {len(corrected):,} corrected 4B calls, "
+        f"Verified {len(original):,} original calls and {len(corrected):,} corrected qwen3:4b calls, "
         f"{len(test)} test cases and one separate worked example."
     )
     print(
-        "All historical raw files match the original release. All five regenerated products match the recorded data."
+        "All original raw files match the first release. All five regenerated products match the recorded data."
     )
     pooled = json.loads(outputs["results/summary.json"])["pooled"]
     totals = pooled["arms"]
     for label, row in (
-        ("Historical 4B", totals["original"]["small"]),
-        ("Corrected 4B", pooled["correctedSmall"]["arms"]["original"]),
+        (public.CHECKS["small"], totals["original"]["small"]),
+        (public.CORRECTED, pooled["correctedSmall"]["arms"]["original"]),
     ):
         print(
             f"{label} on original test answers: {fmt(row)} warnings, {row['parsed']}/{row['n']} readable."
         )
     for arm in ("prior", "original", "absent", "follow"):
         print(
-            f"{arm}: choice {fmt(totals[arm]['choice'])}, free reply {fmt(totals[arm]['free'])}."
+            f"{public.ARMS[arm]}: six-statement choice {fmt(totals[arm]['choice'])}, free reply {fmt(totals[arm]['free'])}."
         )
 
 
