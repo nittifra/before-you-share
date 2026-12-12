@@ -123,7 +123,9 @@ In a second terminal, use `./run.sh --rerun-models` for the frozen settings. Add
 
 ## Privacy and intended use
 
-All cases and conversations are invented. The replay reads local files. The page runs on your computer and shows recorded responses. Choosing a wording sends nothing to a recipient. The results describe these models on these cases. They cannot tell an owner what another recipient would infer about a real person.
+All case files describe invented people. Recorded model replies can add details absent from the files, including a name and medical history in the food-diary case. [Sources and recorded replies](PROVENANCE.md)
+
+The replay reads local files. The page runs on your computer and shows recorded responses. Choosing a wording sends nothing to a recipient. The results describe these models on these cases. They cannot tell an owner what another recipient would infer about a real person.
 
 ## Contributing
 

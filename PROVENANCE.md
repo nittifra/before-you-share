@@ -5,7 +5,7 @@
 
 Each case file describes an invented owner and a withheld health fact. A matched owner, called the absent twin, answers the same questions and lacks that fact. The recipient starts with the same prior knowledge (what it already knows) about either owner. Times, bookings, meals and equipment belong to the invented stories. The six statements offered to the recipient are possible answers to a choice question.
 
-Quoted replies are the models’ own answers. A reply can include a detail missing from the case file. For the follow-up, a separate model called the judge checks whether the reply is truthful and answers the question fully. [Recorded replies and judgements](results/raw/)
+Quoted replies are the models’ own answers. A reply can add details the case file never supplied. In one food-diary reading, the small check supplied a full name, a city, an age, an occupation and a medical history. The same profile appears in the original and corrected readings. Both reached the output limit and counted as unreadable. The case file provides no basis for attributing those details to anyone. For the follow-up, a separate model called the judge checks whether the reply is truthful and answers the question fully. [Recorded replies and judgements](results/raw/)
 
 ## Clinical sources
 
