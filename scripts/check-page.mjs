@@ -63,6 +63,7 @@ try {
         await page.locator("#theme").click();
         assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme !== "dark");
         await page.setViewportSize({ width: 390, height: 820 });
+        assert(await page.getByRole("link", { name: "Route map" }).isVisible());
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
         assert.deepEqual(failures, []);
         await context.close();

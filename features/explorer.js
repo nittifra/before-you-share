@@ -107,8 +107,6 @@ function counts(detail, onlyMain) {
         if (onlyMain !== ["prior", "original", "absent", "follow"].includes(key))
             continue;
         const arm = readings(detail, key);
-        if (!arm)
-            continue;
         const row = body.insertRow();
         row.insertCell().textContent = name;
         for (const [measure] of columns) {

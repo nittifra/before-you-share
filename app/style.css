@@ -144,12 +144,12 @@ button:hover,select:hover,summary:hover {
   max-width: 50rem;
 }
 
-.eyebrow,.picker,th,.number,.fig,.condition,.col-label,.status {
+.eyebrow,.picker,th,.status {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
 
-.eyebrow,.col-label {
+.eyebrow {
   font-size: .71rem;
   letter-spacing: .11em;
   text-transform: uppercase;
@@ -279,7 +279,7 @@ select {
   margin: .28rem 0 .45rem;
 }
 
-.readout .caption,.caption,.support,.statement small {
+.caption,.support {
   color: var(--quiet);
   font-size: .9rem;
 }
@@ -374,14 +374,6 @@ tr:last-child td {
   margin-top: .32rem;
 }
 
-.statement {
-  margin-top: .8rem;
-}
-
-.statement p {
-  margin: .25rem 0;
-}
-
 details {
   margin: .65rem 0;
 }
@@ -391,10 +383,6 @@ summary {
   color: var(--primary);
   font-weight: 500;
   padding: .35rem 0;
-}
-
-.details-extra {
-  margin: .6rem 0;
 }
 
 .status {
@@ -430,13 +418,13 @@ footer {
     width: min(100% - 1.5rem,66rem);
   }
   .bar {
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    padding: .5rem 0;
     min-height: 3.75rem;
   }
   .bar nav,.foot nav {
     gap: .65rem;
-  }
-  .bar nav a[href*="map"] {
-    display: none;
   }
   .case-overview,.evidence {
     grid-template-columns: 1fr;
@@ -555,16 +543,6 @@ footer {
 }
 .wording-count {
   display: block;
-}
-
-.worked-result {
-  border-left: 3px solid var(--input);
-  padding: .1rem 1.1rem;
-  margin: 0 0 1.55rem;
-  max-width: 56rem;
-}
-.worked-result p + p {
-  margin-top: .35rem;
 }
 
 .pilot-intro {
