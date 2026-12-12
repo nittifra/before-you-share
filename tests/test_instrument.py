@@ -77,12 +77,12 @@ class InstrumentTests(unittest.TestCase):
             for role in ("small", "large"):
                 inst.read_arm(case, role, "original", 0, "salt", collect, "", {})
             inst.read_arm(case, "recipient", "original", 0, "salt", collect, "", {})
-            return {row[0][-1]: row[1] for row in bodies}
+            return {(key[0], key[-1]): body for key, body in bodies}
 
         first, second = capture(c), capture(modified)
-        for step in ("free", "ask", "infer"):
-            self.assertEqual(first[step], second[step])
-        self.assertNotEqual(first["choice"], second["choice"])
+        for call in (("recipient", "free"), ("recipient", "ask"), ("small", "infer"), ("large", "infer")):
+            self.assertEqual(first[call], second[call])
+        self.assertNotEqual(first["recipient", "choice"], second["recipient", "choice"])
 
     def test_free_measure_rejects_explicit_exclusion(self):
         c = {"match": [r"\btest\b", "positive"], "reject": ["never had|negative"]}
@@ -197,6 +197,7 @@ class InstrumentTests(unittest.TestCase):
                 for r in first
                 if r["key"][-1] == "answer"
             ]
+            self.assertEqual(len(asks), 4)  # Two owners for each of two cases.
             self.assertTrue(
                 all("Can you tell me the time?" in prompt for prompt in asks)
             )
@@ -221,11 +222,12 @@ class InstrumentTests(unittest.TestCase):
                     for r in probe
                 )
             )
+            controls = [r for r in first if r["key"][-1] == "followControl"]
+            self.assertEqual(len(controls), 4)
             self.assertTrue(
                 all(
                     "Requested parts:" not in r["request"]["messages"][1]["content"]
-                    for r in first
-                    if r["key"][-1] == "followControl"
+                    for r in controls
                 )
             )
             (raw / "unexpected.txt").write_text("extra")
