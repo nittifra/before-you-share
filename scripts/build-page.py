@@ -27,10 +27,14 @@ def main():
     with TemporaryDirectory(dir=destination.parent) as scratch:
         fresh = Path(scratch) / "site"
         copy_reader(fresh, files)
-        if destination.exists():
-            # Keep the complete previous build until its replacement is ready.
-            destination.rename(Path(scratch) / "previous")
-        fresh.rename(destination)
+        previous = Path(scratch) / "previous"
+        try:
+            if destination.exists():
+                destination.rename(previous)
+            fresh.rename(destination)
+        finally:
+            if previous.exists() and not destination.exists():
+                previous.rename(destination)
     print("Built the static reader in build/site/app/.")
 
 
