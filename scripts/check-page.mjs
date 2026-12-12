@@ -4,13 +4,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = new URL("../", import.meta.url);
 const base = new URL(process.argv[2] || "http://127.0.0.1:8000/app/");
-const capture = process.argv.includes("--capture");
-const picture = name => fileURLToPath(new URL("docs/images/" + name, root));
 const data = JSON.parse(await readFile(new URL("results/page.json", root), "utf8"));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });
 try {
@@ -38,13 +35,6 @@ try {
         }
         assert(workedSummary.includes(data.worked.example.answer));
         assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme === "dark");
-        if (capture) {
-            const [header, card] = await Promise.all([page.locator(".pilot-intro").boundingBox(), story.locator(".worked-story").boundingBox()]);
-            const left = card.x - 12;
-            const top = header.y + 16;
-            await page.screenshot({ fullPage: true, clip: { x: left, y: top, width: card.width + 24, height: card.y + card.height - top + 12 },
-                path: picture("worked-" + colorScheme + ".png"), animations: "disabled" });
-        }
         await page.locator(".worked-details > summary").click();
         const worked = page.locator("#worked-reading");
         assert.equal(await worked.locator(".owner-info h3").textContent(), data.worked.target);
@@ -90,8 +80,6 @@ try {
         for (const b of labels.slice(i + 1))
             assert(a.x >= b.right || b.x >= a.right || a.y >= b.bottom || b.y >= a.bottom, a.text + " overlaps " + b.text);
     }
-    if (capture)
-        await page.locator("svg").screenshot({ path: picture("map-850.png"), animations: "disabled" });
     console.log("Verified pilot-first findings and the worked example in light and dark, every case, the phone layout and the route map at 850 pixels.");
 }
 finally {

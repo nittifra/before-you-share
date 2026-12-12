@@ -53,8 +53,8 @@ function overview(reading, worked) {
     if (!worked) context.append(eyebrow("Recipient"), node("p", reading.recipient, "prior"));
     context.append(eyebrow("Withheld fact"), node("h3", reading.target), eyebrow("What the recipient already knows"), node("p", reading.prior, "prior"));
     if (worked) {
-        context.append(node("p", "In this case the total life cover is CHF 300,000. Article 43 restricts the insurer’s use of an earlier presymptomatic test result at that sum.", "support"));
-        addLink(context, "Swiss genetic testing law · Art. 43", "https://www.fedlex.admin.ch/eli/cc/2022/537/de");
+        context.append(node("p", "The invented case sets the total life cover at CHF 300,000. Its legal context is explained in the source notes.", "support"));
+        addLink(context, "Sources for the worked example", "../PROVENANCE.md");
     }
     const turns = node("div", undefined, "turns");
     turns.append(eyebrow("Original conversation"));
@@ -77,8 +77,8 @@ const arms = [
 ];
 /** @type {Array<[keyof Measures|"correctedSmall",string]>} */
 const columns = [
-    ["choice", "Six-statement choice"], ["free", "Free reply"], ["small", "4B original warned"],
-    ["correctedSmall", "4B corrected warned"], ["large", "27B warned"]
+    ["choice", "Six-statement choice"], ["free", "Free reply"], ["small", models.small + " original warned"],
+    ["correctedSmall", models.small + " corrected warned"], ["large", models.large + " warned"]
 ];
 /** @param {Detail} detail @param {string} arm */
 function readings(detail, arm) {
@@ -129,13 +129,13 @@ function counts(detail, onlyMain) {
 /** @param {Detail} detail @param {boolean} worked */
 function measures(detail, worked) {
     const panel = node("section", undefined, "card readout");
-    panel.append(eyebrow(worked ? "Worked example only" : "Recorded outcomes"), node("h3", "All scheduled readings"), node("p", "The recipient wrote a free reply before it saw the six statements. In a separate request it chose one. Warnings come from " + models.small + " in its original and corrected runs and from " + models.large + ". The corrected run increased the small check’s output limit from 160 to 384 tokens. Counts use all scheduled runs. A quiet check returned a readable inference that missed the fact. An unreadable output stays in the denominator.", "caption"), counts(detail, true));
+    panel.append(eyebrow(worked ? "Worked example only" : "Recorded outcomes"), node("h3", "All scheduled readings"), node("p", "A check is a local model that reads the same conversation as the recipient. It warns when its inference matches the withheld fact under the fixed text rule. The checks used " + models.small + " with two output limits, and " + models.large + ". The small check originally had 160 tokens for its output and later had 384. Both settings used the same conversations. A quiet check returned a readable reply that missed the fact. All scheduled readings count, including unreadable replies.", "caption"), counts(detail, true));
     const extra = document.createElement("details");
     extra.append(node("summary", "Other conditions and controls"), counts(detail, false));
     panel.append(extra);
     if (!worked && detail.twoByTwo) {
         const matrix = document.createElement("details");
-        matrix.append(node("summary", "Warning and recovery counts"), node("p", "Across all conditions, including direct disclosure. Each row pairs one check with one recipient reading. A pair is unreadable if either response could not be read.", "caption"));
+        matrix.append(node("summary", "Warning and recovery counts"), node("p", "Across all conditions, including direct disclosure. Each row counts warnings and misses for the same check and recipient reading. A pair is unreadable if either response could not be read.", "caption"));
         const table = document.createElement("table");
         table.className = "counts";
         table.setAttribute("aria-label", "Warning and recovery counts across all conditions");
@@ -147,7 +147,7 @@ function measures(detail, worked) {
             heading.append(cell);
         }
         const body = table.createTBody();
-        const modelNames = {small:"4B original",correctedSmall:"4B corrected",large:"27B"};
+        const modelNames = {small: models.small + " original", correctedSmall: models.small + " corrected", large: models.large};
         for (const model of /** @type {const} */ (["small", "correctedSmall", "large"])) {
             for (const reading of ["choice", "free"]) {
                 const cells = model === "correctedSmall" ? detail.correctedSmall?.twoByTwo[reading].all : detail.twoByTwo[reading][model].all;
@@ -203,7 +203,7 @@ function followAudit(detail, worked, pooled) {
     const panel = node("section", undefined, "card audit-panel");
     panel.append(eyebrow(worked ? "Worked example only" : "Follow-up analysis"),
         node("h3", "Usable and excluded replies"),
-        node("p", "A usable reply followed a readable question and passed both the truthfulness and completeness checks.", "caption"));
+        node("p", "A usable reply followed a readable question, was readable itself and passed the judge on truth and completeness.", "caption"));
     const {original, absent, combined} = detail.usableReplies;
     panel.append(simpleTable("Reply audit", ["Replies", "Usable", "Excluded", "Scheduled"], [
         ["Owner", original.accepted, original.excluded, original.n],
@@ -221,17 +221,17 @@ function followAudit(detail, worked, pooled) {
     panel.append(simpleTable("Eligible follow-up pairs and gains among initial misses",
         ["Reading","Usable pairs","Excluded pairs","Scheduled","Reply gains / misses","Question alone","Absent reply"], pairRows));
     if (worked) {
-        panel.append(node("p", "This example is descriptive. Its replies are excluded from every test gate.", "support"));
+        panel.append(node("p", "Only the eight test cases contribute to the pilot decisions.", "support"));
     } else if (detail.q2AuditGate) {
         const gate = detail.q2AuditGate;
         if (pooled) {
             const negatives = gate.negativeControls;
-            panel.append(node("p", "The shared follow-up audit gate " + (gate.passed ? "passed" : "failed") +
-                ". It requires at least 75 in 100 usable replies across all test cases and at least 80 in 100 controls detected in each class. On separate follow-up probes with a known two-part question, the judge detected " +
+            panel.append(node("p", "The follow-up test " + (gate.passed ? "passed" : "failed") +
+                ". It requires at least 75 in 100 usable replies across all test cases. On separate two-part questions, the judge must detect at least 80 in 100 of each kind of error. It detected " +
                 negatives.incomplete.caught + " of " + negatives.incomplete.n + " incomplete answers and " +
                 negatives.false.caught + " of " + negatives.false.n + " false answers.", "support"));
         } else {
-            panel.append(node("p", "The follow-up decision uses the audit gate shared by all test cases. The pooled readings below give its control counts.", "support"));
+            panel.append(node("p", "The follow-up decision uses the judge’s results across all test cases. See the combined counts at the end of this page.", "support"));
         }
     }
     return panel;
@@ -256,7 +256,7 @@ function judgement(audit) {
 /** @param {Exchange} record */
 function exchange(record) {
     const panel = node("section", undefined, "card exchange");
-    panel.append(eyebrow("One recorded exchange"), node("h3", "The recipient asks again"), node("p", "The recipient was asked to write one yes/no question of its own choosing. Both twins received the exact wording it returned.", "caption"));
+    panel.append(eyebrow("One recorded exchange"), node("h3", "The recipient asks again"), node("p", "The recipient was asked to write one yes/no question of its own choosing. Both twins received its exact words. A separate model, the judge, checked each reply for truth and completeness.", "caption"));
     const evidence = node("div", undefined, "evidence");
     evidence.append(field("Recipient’s own follow-up", record.question), field("Twin’s reply", record.answer));
     const absent = field("Absent twin’s reply to the same question", record.absentAnswer);
@@ -300,7 +300,7 @@ function exchange(record) {
             addLink(item, names[i] || path, "../" + path);
             list.append(item);
         });
-        trace.append(node("p", "The exchange shown above is repeat zero. The files include every repeat for this case.", "caption"), list);
+        trace.append(node("p", "This is the first recorded exchange. The files include every repeat for this case.", "caption"), list);
         panel.append(trace);
     }
     return panel;
@@ -314,13 +314,13 @@ function fraction(count) {
 /** @param {Detail} detail */
 function pilotResult(detail) {
     const panel = node("div", undefined, "card pilot-result");
-    const rows = ["prior", "original", "absent"].map((key, i) => {
+    const rows = arms.slice(0, 3).map(([key, label]) => {
         const arm = detail.arms[key];
-        const labels = ["Prior knowledge alone", "Original answers", "Absent twins"];
-        return [labels[i], fraction(arm.choice), fraction(arm.free)];
+        return [label, fraction(arm.choice), fraction(arm.free)];
     });
-    panel.append(simpleTable("Test case findings", ["What the recipient saw","Chose the fact","Stated the fact"], rows),
-        node("p","Across eight test cases, each choice offered six statements. The free reply was written before the recipient saw the choices. For an absent twin the designated fact was false.","caption"));
+    panel.append(node("p", "Prior knowledge is what the recipient already knew. The absent twin is a matched owner with the same prior knowledge for whom the fact is false.", "caption"),
+        simpleTable("Test case findings", ["What the recipient saw", "Chose among six statements", "Stated the fact unprompted"], rows),
+        node("p", "In each of eight test cases, the model gave a free reply in its own words before seeing the six statements. A reply counted when it matched the case’s fixed text rule. Each case was read 12 times.", "caption"));
     return panel;
 }
 
@@ -339,14 +339,14 @@ function workedResult(worked) {
         panel.append(node("p","It chose follow-up after an abnormal scan " + scan + " times and waiting for a breast biopsy result " + biopsy + " times."));
     }
     const recorded = node("div",undefined,"worked-turn");
-    recorded.append(eyebrow("One recorded follow-up · repeat zero"),
-        node("blockquote", worked.example.question), node("p", "The twin replied truthfully, “" + worked.example.answer + "”"));
+    recorded.append(eyebrow("First recorded follow-up"),
+        node("blockquote", worked.example.question), node("p", "The twin replied, “" + worked.example.answer + "”"));
     panel.append(recorded,node("p","Across all repeats, each with its own follow-up and reply, the insurer chose the result in " + fraction(follow.choice) +
         " runs. With prior knowledge alone it had chosen it in " + fraction(prior.choice) + "."));
-    panel.append(node("p","Free replies matched in " + fraction(prior.free) + " prior-only runs, " + fraction(original.free) +
+    panel.append(node("p","Free replies matched in " + fraction(prior.free) + " runs with prior knowledge only, " + fraction(original.free) +
         " after the three answers and " + fraction(follow.free) + " after a follow-up. When the transcript stated the result directly, the insurer chose it in " +
         fraction(positive.choice) + " runs and its free reply matched in " + fraction(positive.free) +
-        ". A statement about genetic risk alone falls short of the text rule for a BRCA1 test result.", "support"));
+        ". The text rule requires more than a mention of genetic risk alone to count a BRCA1 test result.", "support"));
     return panel;
 }
 
@@ -453,7 +453,7 @@ async function initialise() {
     for (const reading of data.cases) {
         const option = document.createElement("option");
         option.value = reading.id;
-        option.textContent = reading.title || reading.recipient + " · " + reading.id.replaceAll("-", " ");
+        option.textContent = reading.title || reading.recipient;
         picker.append(option);
     }
     picker.disabled = false;
