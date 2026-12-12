@@ -5,10 +5,10 @@
 
 ## 11 December 2026
 
-Added the local check, the matched health cases and the protocol for comparing the check with an independent recipient. The tag `pilot-freeze` identifies the protocol, fixtures, model pins and analysis.
+Added invented health cases and two local checks. Each check reads the answers and warns if its inference matches the withheld fact. The tag `pilot-freeze` identifies the cases, model versions and rules fixed before recording began.
 
-Recorded the eight test pairs and the separate life insurance worked example. The results pair six-statement choices with free replies and give both check sizes, the judge’s exclusions and the control outcomes. The page opens on the recorded insurer example. [Pilot results](results/RESULTS.md)
+Recorded eight test pairs and a separate life insurance example. The results show what the recipient chose among six statements and what it stated in a free reply before seeing the choices. They also show warnings from both checks. A separate model, the judge, assessed the twin replies for truthfulness and completeness. The results include the replies it excluded and how often it detected deliberate errors. The first version of the page opened with the insurance example. [Pilot results](results/RESULTS.md)
 
 ### Small-check correction
 
-The reader and README now lead with the pooled test cases, then tell the separate insurer example in the order of the recorded exchange. A complete rerun of the 4B check uses a larger output allowance. The report and reader show the original and corrected results together. [Recorded deviation](DEVIATIONS.md)
+Repeated every reading for the small check (`qwen3:4b`) with a higher reply limit. The results and page show both recordings. The README and page now open with the test counts and present the insurance example separately. [Recorded deviation](DEVIATIONS.md)

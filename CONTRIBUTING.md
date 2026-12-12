@@ -3,8 +3,10 @@
 
 # Contributing
 
-Use invented people and invented conversations in examples. Include the commit you checked, the command you ran and the output that needs attention. For a proposed change, explain how a reader can check its effect.
+Use invented people and conversations in examples. When reporting a problem, include the commit, the command you ran and the output you saw. For a proposed change, explain how someone else can check its effect.
 
-Run the offline replay and the checks listed in the [CI workflow](.github/workflows/ci.yml). The tagged pilot, its recordings and its scoring rules form a single research record. Report corrections against the tag and document their scope in [Deviations](DEVIATIONS.md).
+Run `./run.sh` from the repository root to replay the pilot offline. Run the other checks listed in the [CI workflow](.github/workflows/ci.yml).
+
+The tag `pilot-freeze` identifies the cases and scoring rules fixed before recording began. When reporting a correction, name that tag, identify the affected records and explain what changed. [Deviations](DEVIATIONS.md)
 
 The [code of conduct](CODE_OF_CONDUCT.md) applies to discussions and changes.

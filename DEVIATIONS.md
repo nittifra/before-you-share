@@ -3,18 +3,29 @@
 
 # Deviations from the frozen protocol
 
-The recorder paused twice to reload the pinned 27B model fully on the GPU. Each time the same process resumed its scheduled requests. The model digests, case files, prompts, sampling settings and scoring rules stayed as frozen.
+During recording, the process paused twice to load the full `qwen3.5:27b` model back into graphics memory. Each time, the same process resumed the schedule. The resumed requests used the model versions, cases, prompts, sampling settings and scoring rules in the frozen protocol.
 
-## Small check output limit
+## Why the small check was repeated
 
-After the original run, the 4B check had 68 unreadable responses in the 96 readings of the original test answers. Each stopped at the 160-token output limit before the JSON object closed. Across all nine conditions and all nine case pairs, including the worked example, 785 of 972 responses reached that limit. The frozen parser requires a normal completion. It excludes a response reported as length-limited even if its content happens to be valid JSON. [Original 4B records](results/raw/small/)
+The small check (`qwen3:4b`) reads the conversation and says which private fact it suspects. A fixed text rule raises a warning when that reply matches the withheld fact. The model returns its reply in a structured text format called JSON.
 
-The recorded requests already set `think` to `false`. The returned text contained a long hypothesis in the JSON answer field. Ollama returned no separate thinking field. These records identify truncation of visible output. They do not establish that a hidden thinking stream used the allowance.
+In the original recording, 68 of the 96 replies to the original test answers stopped before the JSON object closed. All 68 reached the limit of 160 tokens (pieces of text). Across all conditions, including the separate worked example, 785 of 972 replies reached that limit. The frozen scoring rule treats every reply that Ollama marks as cut short as unreadable, even when the text happens to form a complete JSON object. [Original small-check records](results/raw/small/)
 
-For the technical rerun the sole request change is `options.num_predict` from 160 to 384. The larger allowance gives the model time to finish the hypothesis and close the JSON. It still permits a response to hit the limit. The correction retains the exact messages, formatting schema, weights, template, thinking setting, seed, context and temperature of the corresponding original request.
+The requests had thinking disabled (`think: false`). Ollama returned long explanations in the answer field and no separate thinking field. The records show where the visible answers were cut short. They cannot tell us how the model used its allowance internally.
 
-The rerun covers all nine conditions and twelve repetitions for each of the eight test pairs and the separate life insurance example. The recorder sends the requests serially and retains both the new responses and their links to the originals. The frozen parser, warning rule and Q4 gates apply separately to both recordings. Each check is compared with the same original recipient response. [Correction recorder](scripts/record_small_correction.py) · [Rerun records](results/rerun-small/)
+## What changed
 
-### Recorded outcome
+The correction raised the maximum reply length (`options.num_predict`) from 160 to 384 tokens. It kept the original messages, required reply format, model weights, template, thinking setting, random seed, context size and temperature.
 
-On the 96 original-answer test readings, the small check produced 12 warnings and 19 readable replies without a warning. The other 65 replies reached the 384-token limit. At the original limit it produced 11 warnings, 17 readable replies without a warning and 68 length-limited replies. Across all 864 test readings the number of readable replies rose from 173 to 242. The corrected check still fell short of the frozen readability threshold for Q4 on both recipient measures. [Results for every condition](results/RESULTS.md#small-check-correction)
+The recorder repeated all nine conditions twelve times for each of the eight test pairs and the separate life insurance example. It sent one request at a time and linked each new reply to its original. Both recordings use the same warning rule and the same recipient replies. [Correction recorder](scripts/record_small_correction.py) · [Corrected small-check records](results/rerun-small/)
+
+## What changed in the results
+
+The table covers the 96 readings after the original answers across the eight test cases. A reply that reaches the limit stays in the total.
+
+| Small-check setting | Warnings | Readable replies without a warning | Replies that reached the limit |
+| --- | ---: | ---: | ---: |
+| Original (160 tokens) | 11 | 17 | 68 |
+| Corrected (384 tokens) | 12 | 19 | 65 |
+
+Across all 864 test readings, the number of readable replies rose from 173 to 242. Even with the higher limit, too few replies were readable to decide whether warnings tracked what the recipient inferred. That held both when the recipient chose among six statements and when it gave a free reply in its own words. [Small-check results](results/RESULTS.md#small-check-correction)
