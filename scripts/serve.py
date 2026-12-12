@@ -5,25 +5,28 @@
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from functools import partial
 import os
 
-ROOT = Path(__file__).resolve().parents[1]
+from reader import copy_reader, reader_files
 
 
 def main():
-    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
-    with ThreadingHTTPServer(
-        ("127.0.0.1", int(os.getenv("PORT", "8000"))), handler
-    ) as server:
-        print(
-            f"Open http://127.0.0.1:{server.server_port}/app/ for the pilot findings and case explorer.",
-            flush=True,
-        )
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
+    with TemporaryDirectory(prefix="before-you-share-") as directory:
+        copy_reader(Path(directory), reader_files())
+        handler = partial(SimpleHTTPRequestHandler, directory=directory)
+        with ThreadingHTTPServer(
+            ("127.0.0.1", int(os.getenv("PORT", "8000"))), handler
+        ) as server:
+            print(
+                f"Open http://127.0.0.1:{server.server_port}/app/ for the pilot findings and case explorer.",
+                flush=True,
+            )
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
 
 
 if __name__ == "__main__":

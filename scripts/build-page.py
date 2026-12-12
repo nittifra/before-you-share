@@ -4,52 +4,33 @@
 """Check the static reader and assemble a local, dependency-free copy."""
 
 import argparse
-import json
-import shutil
-from html.parser import HTMLParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class LocalFiles(HTMLParser):
-    def handle_starttag(self, tag, attrs):
-        values = dict(attrs)
-        links = [values.get("src")] if tag == "script" else []
-        if tag == "link":
-            links.append(values.get("href"))
-        for link in links:
-            if not link or not (ROOT / "app" / link).is_file():
-                raise SystemExit(f"Missing local page asset: {link}")
+from reader import ROOT, copy_reader, reader_files
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--check-only",
-        action="store_true",
-        help="check the HTML entry point and its assets",
+        "--check-only", action="store_true", help="check every reader and evidence link"
     )
     args = parser.parse_args()
-    LocalFiles().feed((ROOT / "app/index.html").read_text())
+    files = reader_files()
     if args.check_only:
         return
-    page = json.loads((ROOT / "results/page.json").read_text())
-    if not page["cases"] or not page["pooled"]["arms"]:
-        raise SystemExit("The reader requires recorded test cases and pooled readings.")
-    for reading in [page["worked"], *page["cases"]]:
-        for path in reading["example"]["records"]:
-            if not (ROOT / path).is_file():
-                raise SystemExit(f"Missing source record: {path}")
+
     destination = ROOT / "build/site"
-    for name in ("app", "features", "results", "docs/diagrams", "PROVENANCE.md"):
-        source = ROOT / name
-        target = destination / name
-        if source.is_dir():
-            shutil.copytree(source, target, dirs_exist_ok=True)
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+    if destination.resolve() != destination:
+        raise ValueError("The build destination must be inside this checkout.")
+    destination.parent.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as scratch:
+        fresh = Path(scratch) / "site"
+        copy_reader(fresh, files)
+        if destination.exists():
+            # Keep the complete previous build until its replacement is ready.
+            destination.rename(Path(scratch) / "previous")
+        fresh.rename(destination)
     print("Built the static reader in build/site/app/.")
 
 
