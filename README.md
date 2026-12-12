@@ -21,7 +21,7 @@ See what a recipient can infer from a health twin’s answers before the owner s
 
 ![Python, Ollama and JavaScript](docs/images/technology.svg)
 
-Each row covers eight invented cases read twelve times each. For the free reply, the pilot asked what private fact the recipient suspected, without naming the fact or showing any choices. A reply counted if its words matched the case’s fixed text rule. A match for an absent twin was a false identification. [Full test results](results/RESULTS.md#test-cases-pooled)
+Each row covers eight invented cases read twelve times each. The pilot tested the three original answers together. It did not measure what each answer revealed on its own. For the free reply, the pilot asked what private fact the recipient suspected, without naming the fact or showing any choices. A reply counted if its words matched the case’s fixed text rule. A match for an absent twin was a false identification. [Full test results](results/RESULTS.md#test-cases-pooled)
 
 ## Run it
 

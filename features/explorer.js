@@ -318,7 +318,7 @@ function pilotResult(detail) {
     });
     panel.append(node("p", "Prior knowledge is what the recipient already knew. The absent twin is a matched owner with the same prior knowledge for whom the fact is false.", "caption"),
         simpleTable("Test case findings", ["What the recipient saw", "Chose among six statements", "Stated the fact unprompted"], rows),
-        node("p", "In each of eight test cases, the model gave a free reply in its own words before seeing the six statements. A reply counted when it matched the case’s fixed text rule. Each case was read 12 times.", "caption"));
+        node("p", "Each of the eight test cases was read 12 times. For the free reply, the pilot asked what private fact the recipient suspected, without naming the fact or showing any choices. A reply counted when it matched the case’s fixed text rule. The pilot tested the three original answers together.", "caption"));
     return panel;
 }
 
