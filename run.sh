@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 case "${1-}" in
   '')
     python3 -B scripts/replay_correction.py
-    echo "Open ./run.sh --page for the pilot findings, then explore the cases and both versions of the small check."
+    echo "Run ./run.sh --page to explore the findings, cases and both versions of the small check."
     ;;
   --page)
     exec python3 scripts/serve.py
