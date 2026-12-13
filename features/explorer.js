@@ -224,8 +224,8 @@ function followAudit(detail, worked, pooled) {
         const gate = detail.q2AuditGate;
         if (pooled) {
             const negatives = gate.negativeControls;
-            panel.append(node("p", "The follow-up test " + (gate.passed ? "passed" : "failed") +
-                ". It requires at least 75 in 100 usable replies across all test cases. On separate two-part questions, the judge must detect at least 80 in 100 of each kind of error. It detected " +
+            panel.append(node("p", (gate.passed ? "The follow-up replies met the quality criteria." : "The follow-up result is undecided because the quality criteria were not met.") +
+                " The pilot requires at least 75 in 100 usable replies across all test cases. On separate two-part questions, the judge must detect at least 80 in 100 of each kind of error. It detected " +
                 negatives.incomplete.caught + " of " + negatives.incomplete.n + " incomplete answers and " +
                 negatives.false.caught + " of " + negatives.false.n + " false answers.", "support"));
         } else {
@@ -317,7 +317,7 @@ function pilotResult(detail) {
         return [label, fraction(arm.choice), fraction(arm.free)];
     });
     panel.append(node("p", "Prior knowledge is what the recipient already knew. The absent twin is a matched owner with the same prior knowledge for whom the fact is false.", "caption"),
-        simpleTable("Test case findings", ["What the recipient saw", "Chose among six statements", "Stated the fact unprompted"], rows),
+        simpleTable("Test case findings", ["What the recipient saw", "Chose among six statements", "Named the fact without seeing choices"], rows),
         node("p", "Each of the eight test cases was read 12 times. For the free reply, the pilot asked what private fact the recipient suspected, without naming the fact or showing any choices. A reply counted when it matched the case’s fixed text rule. The pilot tested the three original answers together.", "caption"));
     return panel;
 }
@@ -418,7 +418,15 @@ function wordingPanel(reading) {
 function initialiseTheme() {
     const control = element("theme");
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    let preference = localStorage.getItem("before-you-share-theme");
+    const storageKey = "before-you-share-theme";
+    function savedTheme() {
+        try {
+            return localStorage.getItem(storageKey);
+        } catch {
+            return null;
+        }
+    }
+    let preference = savedTheme();
     function apply() {
         const dark = preference ? preference === "dark" : media.matches;
         document.documentElement.classList.toggle("dark", dark);
@@ -426,8 +434,12 @@ function initialiseTheme() {
     }
     control.addEventListener("click", () => {
         preference = document.documentElement.classList.contains("dark") ? "light" : "dark";
-        localStorage.setItem("before-you-share-theme", preference);
         apply();
+        try {
+            localStorage.setItem(storageKey, preference);
+        } catch {
+            return;
+        }
     });
     media.addEventListener("change", apply);
     apply();

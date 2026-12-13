@@ -20,6 +20,8 @@ try {
         const pilot = page.locator("#pilot-reading");
         const main = pilot.getByRole("table", {name: "Test case findings"});
         await main.waitFor();
+        assert.equal(await main.getByRole("columnheader").nth(2).textContent(), "Named the fact without seeing choices");
+        assert.match(await page.locator("#pooled-reading .audit-panel").textContent(), /The follow-up result is undecided/);
         for (const [i, arm] of ["prior", "original", "absent"].entries()) {
             const item = data.pooled.arms[arm];
             const row = main.locator("tbody tr").nth(i);
@@ -65,6 +67,25 @@ try {
         await page.setViewportSize({ width: 390, height: 820 });
         assert(await page.getByRole("link", { name: "Route map" }).isVisible());
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        assert.deepEqual(failures, []);
+        await context.close();
+    }
+    for (const method of ["getItem", "setItem"]) {
+        const context = await browser.newContext({ colorScheme: "light", reducedMotion: "reduce" });
+        await context.addInitScript(method => {
+            Storage.prototype[method] = () => { throw new DOMException("Storage denied", "SecurityError"); };
+        }, method);
+        const page = await context.newPage();
+        const failures = [];
+        page.on("pageerror", error => failures.push(error.message));
+        await page.goto(base.toString());
+        const table = page.getByRole("table", { name: "Test case findings" });
+        await table.waitFor();
+        assert.equal(await table.locator("tbody tr").count(), 3);
+        for (const dark of [true, false]) {
+            await page.locator("#theme").click();
+            assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), dark);
+        }
         assert.deepEqual(failures, []);
         await context.close();
     }

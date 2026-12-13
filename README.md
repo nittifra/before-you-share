@@ -9,7 +9,7 @@ See what a recipient can infer from a health twin’s answers before the owner s
 >
 > This repository tests that with invented people. One local AI model plays the person asking: it reads what it already knows and the twin's answers, says what it suspects, and asks one more question. Another local model plays the check that should warn the owner before anything is sent. Every reply was recorded, and one command replays the whole pilot on your machine.
 
-| What the recipient saw | Chose the withheld fact among six statements | Stated it unprompted in a free reply |
+| What the recipient saw | Chose the withheld fact among six statements | Named the fact without seeing choices |
 | --- | --- | --- |
 | Prior knowledge only (what the recipient already knew) | 52 of 96 | 0 of 96 |
 | Prior knowledge and the owner’s three original answers | 93 of 96 | 61 of 96 |
