@@ -66,8 +66,8 @@ The `pilot-freeze` tag records the cases, prompts, scoring rules and thresholds 
 | Question | Six-statement choice | Free reply | What determined the outcome |
 | --- | --- | --- | --- |
 | Did the original answers add information? | Supported | Supported | Recovery increased by at least 20 percentage points against both prior knowledge alone and the absent twin. |
-| Did the twin’s follow-up answer recover a fact the recipient initially missed? | Undecided | Undecided | The judge detected 18 of 24 deliberately incomplete follow-up answers, below the required 80%. |
-| Did sharing less detail reduce recovery while rephrasing preserved it? | Undecided | Undecided | In a separate test of the initial answers, the judge detected 17 of 24 deliberately incomplete answers, below the required 80%. |
+| Did the twin’s follow-up answer recover a fact the recipient initially missed? | Undecided | Undecided | The judge detected **75%** of deliberately incomplete follow-up answers (18 of 24), below the required 80%. |
+| Did sharing less detail reduce recovery while rephrasing preserved it? | Undecided | Undecided | In a separate test, the judge detected **70.8%** of deliberately incomplete initial answers (17 of 24), below the required 80%. |
 | Did the checks warn when recovery changed? | Undecided | Undecided | Too few small-check replies were readable at either output limit. The larger check’s results varied by case. |
 
 The judge accepted 166 of 192 follow-up replies and caught 23 of 24 deliberately false replies. The incomplete-answer test above still left the follow-up question undecided. The results give each case’s counts, exclusions and reasons for its decisions. [Full results](results/RESULTS.md)
