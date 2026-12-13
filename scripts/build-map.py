@@ -1,121 +1,115 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Before You Share contributors
 # SPDX-License-Identifier: Apache-2.0
-"""Draw the proposed local privacy check as a single self-contained SVG."""
+"""Draw the proposed on-device check as one animated SVG for the README and reader."""
 
 import argparse
 from html import escape
 from pathlib import Path
 
 TARGET = Path(__file__).resolve().parents[1] / "docs" / "diagrams" / "map.svg"
-
-GREEN = "#73d794"
-BLUE = "#55bdfa"
-CYAN = "#55d7e9"
-GOLD = "#ffb65e"
-PURPLE = "#be9bff"
-INFERENCE = "#eef2fa"
+BACKGROUND = "#212428"
+INPUT = "#60cfe2"
+INFERENCE = "#f3f5f9"
+PRIVATE = "#ffbd65"
+REVIEW = "#c1a1ff"
 
 STYLE = """
 svg{max-width:100%;height:auto}
-text{fill:#f7f8fa}
-.title{font-weight:700;font-size:32px;letter-spacing:-1px}
-.subtitle{font-size:17px;fill:#d5dae1}
-.section{font:600 14px ui-monospace,monospace;letter-spacing:1px;fill:#c4cbd2}
-.name{font-weight:600;font-size:17px}
-.note{font-size:15px;fill:#d1d6dc}
-.panel{fill:#33363b;stroke:#4b5057}
-.route{fill:none;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-.stop{fill:#25272b;stroke:#fafafa;stroke-width:2.5}
+text{fill:#f6f7f9}
+.heading{font-size:25px;font-weight:600;letter-spacing:-.5px}
+.tag{font:600 14px ui-monospace,monospace;letter-spacing:1px;fill:#c2cad3}
+.name{font-size:17px;font-weight:600}
+.note{font-size:15px;fill:#d7dbe2}
+.caption{font-size:14px;font-weight:600}
+.key{font-size:15px;font-weight:500}
+.panel{fill:#30343a;stroke:#494f57}
+.route{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.motion{display:none}}
 """
 
-STATIONS = {
-    "prior": (229, 154),
-    "history": (229, 209),
-    "draft": (229, 264),
-    "model": (402, 209),
-    "private": (229, 326),
-    "compare": (674, 209),
-    "warning": (671, 435),
-    "wording": (407, 435),
-    "owner": (154, 435),
-}
-
-CYCLE = 6
-# Routes carry dots between named stations. Departure and arrival are in
-# seconds so the model's inference and the withheld fact reach comparison together.
+# Paths of the same colour carry the same type of information. The private
+# route meets the inference at comparison without passing through the model.
 ROUTES = [
-    ("prior", "model", GREEN, "H260 C310 154 291 201 344 201 H381 Q392 201", 0, 2),
-    ("history", "model", BLUE, "", 0.18, 2),
-    ("draft", "model", CYAN, "H260 C310 264 291 217 344 217 H381 Q392 217", 0, 2),
-    ("model", "compare", INFERENCE, "", 2.12, 4.75),
+    ("prior", INPUT, "M226 109 H249 C310 109 277 165 337 165 H373", 0, 1.9),
+    ("history", INPUT, "M226 165 H373", 0.1, 1.9),
+    ("draft", INPUT, "M226 221 H249 C310 221 277 165 337 165 H373", 0, 1.9),
+    ("guess", INFERENCE, "M373 165 H687", 1.91, 4.1),
     (
-        "private",
-        "compare",
-        GOLD,
-        "H504 Q554 326 554 276 V264 Q554 218 600 218 H648 Q663 218",
-        0.25,
-        4.75,
+        "fact",
+        PRIVATE,
+        "M226 284 H497 Q540 284 540 241 V227 Q540 177 590 177 H653 Q666 177 687 165",
+        0,
+        4.1,
     ),
     (
-        "compare",
-        "warning",
-        PURPLE,
-        "H759 Q794 209 794 244 V400 Q794 435 759 435 L",
-        4.88,
-        8.25,
+        "match",
+        REVIEW,
+        "M687 165 H755 Q802 165 802 212 V340 Q802 385 757 385 H666",
+        4.12,
+        6.95,
     ),
-    ("warning", "wording", PURPLE, "", 8.37, 10.9),
-    ("wording", "owner", PURPLE, "", 11.02, 13.5),
+    ("revise", REVIEW, "M666 385 H410", 6.96, 8.74),
+    ("decide", REVIEW, "M410 385 H152", 8.75, 10.5),
 ]
 
+# Different sections of the route can carry a moving signal at the same time.
+PERIOD = 5.5
 ICONS = {
     "prior": "M-9 8 Q-9 1 0 1 Q9 1 9 8 M4 -5 A4 4 0 1 1 -4 -5 A4 4 0 1 1 4 -5",
     "history": "M-10 -8 H10 V5 H-2 L-8 10 V5 H-10 Z M-5 -3 H5 M-5 1 H1",
     "draft": "M-8 8 L-7 3 L5 -9 L9 -5 L-3 7 Z M2 -6 L6 -2 M2 8 H10",
-    "private": "M-8 -1 H8 V10 H-8 Z M-5 -1 V-5 A5 5 0 0 1 5 -5 V-1 M0 3 V6",
+    "fact": "M-8 -1 H8 V10 H-8 Z M-5 -1 V-5 A5 5 0 0 1 5 -5 V-1 M0 3 V6",
+    "model": "M-8 -8 H8 V8 H-8 Z M-3 -3 H3 V3 H-3 Z M-4 -11 V-8 M4 -11 V-8 M-4 8 V11 M4 8 V11 M-11 -4 H-8 M-11 4 H-8 M8 -4 H11 M8 4 H11",
+    "compare": "M-8 -3.5 H8 M-8 3.5 H8",
+    "warning": "M-10 8 L0 -10 L10 8 Z M0 -3 V1 M0 5 V5.2",
+    "edit": "M-10 -6 H0 M-10 0 H-4 M-10 6 H-6 M-2 8 L-1 4 L8 -5 L11 -2 L2 7 Z",
+    "user": "M-10 8 Q-10 1 -3 1 Q0 1 1 2 M1 -5 A4 4 0 1 1 -7 -5 A4 4 0 1 1 1 -5 M1 6 L4 9 L11 1",
 }
 
 
-def label(x, y, value, style="note", anchor="middle"):
-    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(value)}</text>'
+def label(x, y, value, style="note", anchor="middle", colour=None):
+    tint = f' style="fill:{colour}"' if colour else ""
+    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}"{tint}>{escape(value)}</text>'
 
 
 def panel(x, y, width, height):
     return f'<rect class="panel" x="{x}" y="{y}" width="{width}" height="{height}" rx="12"/>'
 
 
-def station(x, y, terminal=False):
-    ring = f'<circle cx="{x}" cy="{y}" r="13" class="stop"/>' if terminal else ""
-    return ring + f'<circle cx="{x}" cy="{y}" r="7" class="stop"/>'
+def icon(x, y, name, colour, node=False):
+    ring = (
+        f'<circle cx="{x}" cy="{y}" r="18" fill="{BACKGROUND}" stroke="{colour}" stroke-width="1.8"/>'
+        if node
+        else ""
+    )
+    return ring + (
+        f'<path transform="translate({x} {y})" d="{ICONS[name]}" stroke="{colour}" '
+        'fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
 
 
 def arrow(x, y, colour, angle=0):
     return (
-        f'<path transform="translate({x} {y}) rotate({angle})" d="M-6 -6 L1 0 L-6 6" '
-        f'fill="none" stroke="{colour}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path transform="translate({x} {y}) rotate({angle})" d="M-6 -5 L0 0 L-6 5" '
+        f'fill="none" stroke="{colour}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
     )
 
 
-def track(start, end, colour, bends):
-    x, y = STATIONS[start]
-    u, v = STATIONS[end]
-    path = f"M{x} {y} {bends or 'L'} {u} {v}"
-    return f'<path id="{start}-{end}" class="route" d="{path}" stroke="{colour}"/>'
+def route(name, colour, path):
+    dash = ' stroke-dasharray="8 7"' if colour == PRIVATE else ""
+    return f'<path class="route" id="{name}" stroke="{colour}" d="{path}"{dash}/>'
 
 
-def dot(start, end, colour, depart, arrive):
-    # The dot stays at the centre of its destination while it fades.
-    travel = (arrive - depart) / CYCLE
-    # Start partway through the cycle so the first frame shows the direction of travel.
-    phase = (depart - 0.84) % CYCLE - CYCLE
-    timing = f'begin="{phase:g}s" dur="{CYCLE}s" repeatCount="indefinite"'
+def signal(name, colour, start, stop):
+    travel = (stop - start) / PERIOD
+    phase = (start - 0.68) % PERIOD - PERIOD
+    timing = f'begin="{phase:g}s" dur="{PERIOD}s" repeatCount="indefinite"'
     return (
-        f'<circle class="motion" r="5.4" fill="{colour}" stroke="#181b20" stroke-width="2" opacity="0">\n'
-        f'  <animateMotion {timing} calcMode="linear" keyPoints="0;1;1" keyTimes="0;{travel:.4f};1">'
-        f'<mpath xlink:href="#{start}-{end}"/></animateMotion>\n'
-        f'  <animate attributeName="opacity" {timing} values="0;1;1;0;0" keyTimes="0;0.02;{travel:.4f};{travel + 0.04:.4f};1"/>\n'
+        f'<circle class="motion" r="5.7" fill="{colour}" stroke="#17191d" stroke-width="2" opacity="0">\n'
+        f'  <animateMotion {timing} calcMode="linear" keyPoints="0;1;1" keyTimes="0;{travel:.5f};1">'
+        f'<mpath xlink:href="#{name}"/></animateMotion>\n'
+        f'  <animate attributeName="opacity" {timing} values="0;1;1;0;0" keyTimes="0;0.012;{travel:.5f};{travel + 0.02:.5f};1"/>\n'
         "</circle>"
     )
 
@@ -124,96 +118,111 @@ def build():
     lines = [
         """<!-- SPDX-FileCopyrightText: 2026 Before You Share contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" """
-        'viewBox="0 0 850 556" width="850" height="556" role="img" aria-labelledby="title desc" '
+""".rstrip(),
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        'viewBox="0 0 860 502" width="860" height="502" role="img" aria-labelledby="title desc" '
         'font-family="Helvetica Neue,Helvetica,Arial,sans-serif">',
         '<title id="title">Before You Share. Proposed local privacy check</title>',
-        '<desc id="desc">On the owner’s device, a model simulates what a recipient could infer from prior knowledge, '
-        "earlier answers and a draft reply. The owner’s withheld fact goes only to the comparison. "
-        "If the inference matches, the owner sees the clues and can review a less revealing reply "
-        "if a truthful and complete alternative exists. The owner decides what to share.</desc>",
+        '<desc id="desc">A model on the user’s device simulates the recipient using prior knowledge, earlier '
+        "answers and a draft. A separate step compares its inference with a withheld fact hidden from the model. "
+        "On a match the user can inspect the clues, consider an alternative if it remains truthful and complete, "
+        "and decide what to share.</desc>",
         f"<style>{STYLE}</style>",
-        '<rect width="850" height="556" rx="15" fill="#24262a"/>',
-        label(30, 42, "Before You Share", "title", "start"),
+        f'<rect width="860" height="502" rx="15" fill="{BACKGROUND}"/>',
         label(
             30,
-            69,
+            40,
             "What could a recipient infer from the next answer?",
-            "subtitle",
+            "heading",
             "start",
         ),
-        label(818, 39, "PROPOSED DESIGN", "section", "end"),
-        '<rect x="16" y="99" width="818" height="400" rx="16" fill="none" stroke="#969da7" stroke-width="1.4" stroke-dasharray="7 6"/>',
-        '<rect x="33" y="89" width="227" height="21" fill="#24262a"/>',
-        label(44, 104, "ON THE OWNER’S DEVICE", "section", "start"),
-        panel(32, 127, 219, 164),
-        panel(32, 302, 219, 48),
-        panel(302, 127, 201, 164),
-        panel(578, 127, 194, 164),
-        panel(32, 373, 244, 110),
-        panel(291, 373, 232, 110),
-        panel(538, 373, 234, 110),
-        '<path d="M49 181 H233 M49 236 H233" stroke="#494e55"/>',
+        label(829, 37, "PROPOSED CHECK", "tag", "end"),
+        '<rect x="16" y="64" width="828" height="381" rx="15" fill="none" stroke="#919aa5" stroke-width="1.3" stroke-dasharray="6 6"/>',
+        f'<rect x="34" y="54" width="214" height="21" fill="{BACKGROUND}"/>',
+        label(45, 69, "ON THE USER’S DEVICE", "tag", "start"),
+        panel(32, 83, 217, 164),
+        panel(32, 260, 217, 48),
+        panel(283, 83, 180, 164),
+        panel(595, 83, 184, 164),
+        panel(32, 326, 240, 103),
+        panel(288, 326, 244, 103),
+        panel(548, 326, 231, 103),
+        '<path d="M48 137H230 M48 193H230" stroke="#464e56"/>',
     ]
-    for key, name, colour in [
-        ("prior", "Prior knowledge", GREEN),
-        ("history", "Earlier answers", BLUE),
-        ("draft", "Draft answer", CYAN),
-        ("private", "Withheld fact", GOLD),
+    for y, key, text, colour in [
+        (109, "prior", "Prior knowledge", INPUT),
+        (165, "history", "Earlier answers", INPUT),
+        (221, "draft", "Draft answer", INPUT),
+        (284, "fact", "Withheld fact", PRIVATE),
     ]:
-        y = STATIONS[key][1]
-        lines.append(
-            f'<path d="{ICONS[key]}" transform="translate(55 {y})" stroke="{colour}" '
-            'stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        lines.extend(
+            [
+                icon(55, y, key, colour),
+                label(77, y + 5, text, "name", "start"),
+                f'<circle cx="226" cy="{y}" r="4.8" fill="{colour}"/>',
+            ]
         )
-        lines.append(label(77, y + 6, name, "name", "start"))
     lines.extend(
         [
-            label(402, 175, "Simulated recipient", "name"),
-            label(402, 248, "Tries to infer a fact and"),
-            label(402, 269, "asks follow-up questions"),
-            label(674, 175, "Local comparison", "name"),
-            label(674, 248, "Does the guess match"),
-            label(674, 269, "the withheld fact?"),
-            label(388, 313, "Hidden from the model"),
-            label(772, 331, "On a match", "note", "end"),
-            label(655, 409, "Disclosure warning", "name"),
-            label(655, 466, "Which answers reveal it?"),
-            label(407, 409, "Alternative wording", "name"),
-            label(407, 466, "Only if truthful and complete"),
-            label(154, 409, "Owner’s decision", "name"),
-            label(154, 466, "Choose what to share"),
+            label(373, 121, "Local model", "name"),
+            label(373, 208, "Simulates the"),
+            label(373, 228, "recipient’s reasoning"),
+            label(529, 148, "Model’s inference", "caption"),
+            label(687, 121, "Comparison", "name"),
+            label(687, 208, "Does it match the"),
+            label(687, 228, "withheld fact?"),
+            label(382, 271, "Hidden from the model", "caption", colour=PRIVATE),
+            label(779, 289, "If they match", "caption", "end", REVIEW),
+            label(666, 351, "Disclosure warning", "name"),
+            label(666, 420, "See what could reveal it"),
+            label(410, 351, "Alternative wording", "name"),
+            label(410, 420, "Only if truthful and complete"),
+            label(152, 351, "User’s decision", "name"),
+            label(152, 420, "Choose what to share"),
         ]
     )
-    for start, end, colour, bends, _, _ in ROUTES:
-        lines.append(track(start, end, colour, bends))
+    lines.extend(route(name, col, path) for name, col, path, _, _ in ROUTES)
     lines.extend(
         [
-            arrow(536, 209, INFERENCE),
-            arrow(554, 263, GOLD, -90),
-            arrow(794, 326, PURPLE, 90),
-            arrow(531, 435, PURPLE, 180),
-            arrow(283, 435, PURPLE, 180),
+            arrow(347, 165, INPUT),
+            arrow(553, 165, INFERENCE),
+            arrow(540, 228, PRIVATE, -90),
+            arrow(802, 285, REVIEW, 90),
+            arrow(542, 385, REVIEW, 180),
+            arrow(282, 385, REVIEW, 180),
         ]
     )
-    for key, (x, y) in STATIONS.items():
-        lines.append(station(x, y, key == "owner"))
-    for start, end, colour, _, depart, arrive in ROUTES:
-        lines.append(dot(start, end, colour, depart, arrive))
+    lines.extend(signal(name, col, a, b) for name, col, _, a, b in ROUTES)
     lines.extend(
         [
-            f'<path class="route" d="M36 528 H70" stroke="{INFERENCE}"/>',
-            station(53, 528),
-            label(84, 533, "Model’s inference", "note", "start"),
-            f'<path class="route" d="M271 528 H305" stroke="{GOLD}"/>',
-            label(319, 533, "Withheld fact", "note", "start"),
-            f'<path class="route" d="M458 528 H492" stroke="{PURPLE}"/>',
-            label(506, 533, "Owner review", "note", "start"),
-            station(675, 528, True),
-            label(701, 533, "End of route", "note", "start"),
-            "</svg>",
+            icon(373, 165, "model", INFERENCE, True),
+            icon(687, 165, "compare", INFERENCE, True),
+            icon(666, 385, "warning", REVIEW, True),
+            icon(410, 385, "edit", REVIEW, True),
+            icon(152, 385, "user", REVIEW, True),
         ]
     )
+    for i, (x, colour, text) in enumerate(
+        [
+            (37, INPUT, "Model inputs"),
+            (222, INFERENCE, "Model’s inference"),
+            (454, PRIVATE, "Withheld fact"),
+            (660, REVIEW, "User review"),
+        ]
+    ):
+        lines.extend(
+            [
+                route(f"key-{i}", colour, f"M{x} 474 h38"),
+                arrow(
+                    x if colour == REVIEW else x + 40,
+                    474,
+                    colour,
+                    180 if colour == REVIEW else 0,
+                ),
+                label(x + 54, 479, text, "key", "start"),
+            ]
+        )
+    lines.append("</svg>")
     return "\n".join(lines) + "\n"
 
 

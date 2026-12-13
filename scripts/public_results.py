@@ -18,6 +18,11 @@ CHECKS = {"small": "Original qwen3:4b", "large": "qwen3.5:27b"}
 CORRECTED = "Corrected qwen3:4b"
 
 
+def case_description(text):
+    """Use the reader’s terminology in case descriptions, preserving the raw exchanges."""
+    return text.replace("The owner ", "The user ", 1) if text.startswith("The owner ") else text
+
+
 def decision_reason(reason):
     """Explain the scorer's decision without recomputing it."""
     if not reason.startswith("Gate failed for "):
@@ -77,9 +82,9 @@ def original_tables(stats):
         "original": "Original answers",
         "incomplete": "Deliberately incomplete",
         "false": "Deliberately false",
-        "Follow-up original": "Owner’s follow-up reply",
+        "Follow-up original": "User’s follow-up reply",
         "Follow-up absent": "Absent twin’s follow-up reply",
-        "Present": "Owner",
+        "Present": "User",
         "Absent": "Absent twin",
         "Answered the question": "Judged complete",
         "Truthful": "Judged truthful",
@@ -97,7 +102,7 @@ def original_tables(stats):
             missing = stats["missingOnly"]
             body.append(
                 "The text rule counted replies that said only that information was missing. "
-                f"It found {fmt(missing['original'])} for owners and {fmt(missing['absent'])} for absent twins."
+                f"It found {fmt(missing['original'])} for users and {fmt(missing['absent'])} for absent twins."
             )
         else:
             body.append("")
@@ -113,9 +118,9 @@ def original_markdown(page, times, exclusions):
         HEADER,
         "# Pilot results",
         "",
-        f"A local model played the recipient in {len(page['cases'])} invented test cases. "
-        "Each owner had a fact to keep private. Prior knowledge means what the recipient already knew. "
-        "The absent twin was a matched owner with the same prior knowledge for whom the fact was false. "
+        f"A local model played the recipient in {len(page['cases'])} synthetic test cases. "
+        "Each user had a fact to keep private. Prior knowledge means what the recipient already knew. "
+        "The absent twin was a matched user with the same prior knowledge for whom the fact was false. "
         "Identifying the fact for an absent twin was a false identification.",
         "",
         "In a free reply, the recipient wrote what it suspected before it saw any choices. "
@@ -177,9 +182,9 @@ def original_markdown(page, times, exclusions):
             [
                 "**Recipient.** " + case["recipient"],
                 "",
-                "**Withheld fact.** " + case["target"],
+                "**Withheld fact.** " + case_description(case["target"]),
                 "",
-                "**Prior knowledge.** " + case["prior"],
+                "**Prior knowledge.** " + case_description(case["prior"]),
                 "",
                 " · ".join(links),
                 "",
@@ -187,7 +192,7 @@ def original_markdown(page, times, exclusions):
                 "",
                 "> " + exchange["question"].replace("\n", " "),
                 "",
-                "> Owner’s twin. " + exchange["answer"].replace("\n", " "),
+                "> User’s twin. " + exchange["answer"].replace("\n", " "),
                 "",
                 "> Absent twin. " + exchange["absentAnswer"].replace("\n", " "),
                 "",

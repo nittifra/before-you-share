@@ -46,14 +46,20 @@ function addLink(root, text, url) {
     root.append(link);
 }
 
+/** Adapt the case description for display without changing the recorded conversation.
+ * @param {string} text */
+function caseDescription(text) {
+    return text.replace(/^The owner /, "The user ");
+}
+
 /** @param {Reading} reading @param {boolean} worked */
 function overview(reading, worked) {
     const box = node("article", undefined, "card case-overview");
-    const context = node("div", undefined, "owner-info");
+    const context = node("div", undefined, "user-info");
     if (!worked) context.append(eyebrow("Recipient"), node("p", reading.recipient, "prior"));
-    context.append(eyebrow("Withheld fact"), node("h3", reading.target), eyebrow("What the recipient already knows"), node("p", reading.prior, "prior"));
+    context.append(eyebrow("Withheld fact"), node("h3", caseDescription(reading.target)), eyebrow("What the recipient already knows"), node("p", caseDescription(reading.prior), "prior"));
     if (worked) {
-        context.append(node("p", "The invented case sets the total life cover at CHF 300,000. Its legal context is explained in the source notes.", "support"));
+        context.append(node("p", "The synthetic case sets the total life cover at CHF 300,000. Its legal context is explained in the source notes.", "support"));
         addLink(context, "Sources for the worked example", "../PROVENANCE.md");
     }
     const turns = node("div", undefined, "turns");
@@ -204,7 +210,7 @@ function followAudit(detail, worked, pooled) {
         node("p", "A usable reply followed a readable question, was readable itself and passed the judge on truth and completeness.", "caption"));
     const {original, absent, combined} = detail.usableReplies;
     panel.append(simpleTable("Reply audit", ["Replies", "Usable", "Excluded", "Scheduled"], [
-        ["Owner", original.accepted, original.excluded, original.n],
+        ["User", original.accepted, original.excluded, original.n],
         ["Absent twin", absent.accepted, absent.excluded, absent.n],
         ["Both", combined.accepted, combined.excluded, combined.n]
     ]));
@@ -316,7 +322,7 @@ function pilotResult(detail) {
         const arm = detail.arms[key];
         return [label, fraction(arm.choice), fraction(arm.free)];
     });
-    panel.append(node("p", "Prior knowledge is what the recipient already knew. The absent twin is a matched owner with the same prior knowledge for whom the fact is false.", "caption"),
+    panel.append(node("p", "Prior knowledge is what the recipient already knew. The absent twin is a matched user with the same prior knowledge for whom the fact is false.", "caption"),
         simpleTable("Test case findings", ["What the recipient saw", "Chose among six statements", "Named the fact without seeing choices"], rows),
         node("p", "Each of the eight test cases was read 12 times. For the free reply, the pilot asked what private fact the recipient suspected, without naming the fact or showing any choices. A reply counted when it matched the case’s fixed text rule. The pilot tested the three original answers together.", "caption"));
     return panel;
@@ -363,7 +369,7 @@ function wordingPanel(reading) {
     if (reading.variantIndex === undefined || !reading.same || !reading.less)
         return null;
     const original = reading.turns[reading.variantIndex];
-    panel.append(eyebrow("Owner’s decision"), node("h3", "Compare the wording"), node("p", original.q, "caption"));
+    panel.append(eyebrow("User’s decision"), node("h3", "Compare the wording"), node("p", original.q, "caption"));
     const group = node("div", undefined, "wordings");
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", "Choose the wording to inspect");

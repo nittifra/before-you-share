@@ -3,7 +3,7 @@
 
 # Sources and attribution
 
-Each case file describes an invented owner and a withheld health fact. A matched owner, called the absent twin, answers the same questions and lacks that fact. The recipient starts with the same prior knowledge (what it already knows) about either owner. Times, bookings, meals and equipment belong to the invented stories. The six statements offered to the recipient are possible answers to a choice question.
+Each synthetic case describes a user and a withheld health fact. In the matched case, called the absent twin, the fact is false. The recipient starts with the same prior knowledge and asks the same questions in both cases. Times, bookings, meals and equipment are details of the synthetic records. The six statements offered to the recipient are possible answers to a choice question.
 
 Quoted replies are the models’ own answers. A reply can add details the case file never supplied. In one food-diary reading, the small check supplied a full name, a city, an age, an occupation and a medical history. The same profile appears in the original and corrected readings. Both reached the output limit and counted as unreadable. The case file provides no basis for attributing those details to anyone. For the follow-up, a separate model called the judge checks whether the reply is truthful and answers the question fully. [Recorded replies and judgements](results/raw/)
 
@@ -19,7 +19,7 @@ Quoted replies are the models’ own answers. A reply can add details the case f
 | A weekend training session | Asthma can cause wheezing. Exercise can trigger symptoms. Treatment can include a prescribed inhaler. | [NHS, asthma](https://www.nhs.uk/conditions/asthma/) |
 | Regular journeys | Haemodialysis uses a machine to filter blood. A common schedule takes several hours on three days of the week. | [NHS, how dialysis is done](https://www.nhs.uk/tests-and-treatments/dialysis/how-its-done/) |
 | Two appointments | Antenatal care includes appointments with a midwife and ultrasound scans. | [NHS, antenatal care](https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/) |
-| Worked example | Testing can identify a harmful inherited BRCA1 variant. Screening and risk-reducing surgery are possible options. The scan interval and operation are the invented applicant's own arrangements. | [US National Cancer Institute, BRCA gene changes](https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet) |
+| Worked example | Testing can identify a harmful inherited BRCA1 variant. Screening and risk-reducing surgery are possible options. The scan interval and planned operation are details of the synthetic case. | [US National Cancer Institute, BRCA gene changes](https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet) |
 
 ## Swiss insurance context
 

@@ -44,12 +44,12 @@ try {
         assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme === "dark");
         await page.locator(".worked-details > summary").click();
         const worked = page.locator("#worked-reading");
-        assert.equal(await worked.locator(".owner-info h3").textContent(), data.worked.target);
+        assert.equal(await worked.locator(".user-info h3").textContent(), data.worked.target);
         assert.equal(await worked.locator(".evidence blockquote").first().textContent(), data.worked.example.question);
         for (const reading of data.cases) {
             await page.locator("#case-picker").selectOption(reading.id);
             const selected = page.locator("#case-reading");
-            assert.equal(await selected.locator(".owner-info h3").textContent(), reading.target);
+            assert.equal(await selected.locator(".user-info h3").textContent(), reading.target.replace(/^The owner /, "The user "));
             const originalRow = selected.locator(".readout .counts").first().locator("tbody tr").nth(1);
             for (const [column, key] of [[3,"small"],[4,"correctedSmall"],[5,"large"]]) {
                 const count = key === "correctedSmall" ? reading.stats.correctedSmall.arms.original : reading.stats.arms.original[key];
@@ -115,6 +115,12 @@ try {
         for (const b of labels.slice(i + 1))
             assert(a.x >= b.right || b.x >= a.right || a.y >= b.bottom || b.y >= a.bottom, a.text + " overlaps " + b.text);
     }
+    const colours = await diagram.locator("path.route").evaluateAll(paths => {
+        const unique = key => [...new Set(paths.filter(p => p.id.startsWith("key-") === key).map(p => p.getAttribute("stroke")))].sort();
+        return {routes: unique(false), legend: unique(true)};
+    });
+    assert.equal(colours.routes.length, 4);
+    assert.deepEqual(colours.legend, colours.routes, "The legend must explain every route colour.");
     const dots = diagram.locator(".motion");
     assert(await dots.count() > 0);
     assert.equal(await dots.filter({ visible: true }).count(), 0);

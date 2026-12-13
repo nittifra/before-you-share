@@ -5,7 +5,7 @@
 
 ## 11 December 2026
 
-Added invented health cases and two local checks. Each check reads the answers and warns if its inference matches the withheld fact. The tag `pilot-freeze` identifies the cases, model versions and rules fixed before recording began.
+Added synthetic health cases and two local checks. Each check reads the answers and warns if its inference matches the withheld fact. The tag `pilot-freeze` identifies the cases, model versions and rules fixed before recording began.
 
 Recorded eight test pairs and a separate life insurance example. The results show what the recipient chose among six statements and what it stated in a free reply before seeing the choices. They also show warnings from both checks. A separate model, the judge, assessed the twin replies for truthfulness and completeness. The results include the replies it excluded and how often it detected deliberate errors. The first version of the page opened with the insurance example. [Pilot results](results/RESULTS.md)
 
