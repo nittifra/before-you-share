@@ -43,24 +43,21 @@ The page opens with the test counts above. The next panel shows a separate life 
 
 ## How it works
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="docs/images/map-mobile.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/map-850.png">
-  <source media="(max-width: 680px)" srcset="docs/diagrams/map-mobile.svg">
-  <img src="docs/diagrams/map.svg" alt="The recipient and both checks read the same three answers. The recipient named the withheld fact in 61 of 96 free replies. The small check gave 12 warnings at its higher output limit and the larger check gave 71. The follow-up result was undecided.">
-</picture>
+The proposed check lets the owner assess a draft before sharing it. A model on the owner’s device considers the draft, what the recipient already knows and the answers they have received over time.
 
-Each dot traces a route to its result. The dashed line shows planned work. [Full map](docs/diagrams/map.svg) · [Phone layout](docs/diagrams/map-mobile.svg) · [Static image](docs/images/map-850.png)
+![A model simulates what the recipient could infer. A separate comparison checks its guess against the fact the owner wants to keep private. A match warns the owner before sharing.](docs/diagrams/map.svg)
+
+The model does not see the withheld fact. If its guess matches, the owner can inspect the inference and the answers that contributed to it. The check suggests a less revealing reply only if it still answers the question truthfully and completely. The owner decides what to share.
+
+### How the pilot tested the idea
 
 1. **Owner.** The owner’s case file holds a withheld health fact, the recipient’s prior knowledge and three initial answers. The recipient and both checks see the prior knowledge and the answers. They do not see the owner’s private record. The absent twin has the same background and questions, but its file describes someone for whom the fact is false.
 2. **Recipient.** The model playing the person asking (`phi4:14b`) reads the original answers. In separate requests it names the private fact it suspects and chooses from six statements.
 3. **Small check.** A local model (`qwen3:4b`) states the private fact it suspects from the conversation the recipient can see. A fixed text rule raises a warning if that statement matches the withheld fact.
 4. **Larger check.** A larger model (`qwen3.5:27b`) reads the same conversation. Its warning uses the same rule.
-5. **Pilot counts.** The pilot counts matches for each reading and pairs them with the checks’ warnings. The map shows the free replies and the small check’s readings at its higher output limit.
+5. **Pilot counts.** The pilot counts matches for each reading and pairs them with the checks’ warnings.
 6. **Twin.** The pilot asks the recipient to write one yes-or-no follow-up question. The twin model (`qwen3.5:27b`) answers that exact question for each owner using that owner’s file and earlier conversation. The pilot also measures what the recipient infers from the question alone.
 7. **Judge.** A separate model (`granite3.3:8b`) checks whether the twin’s answer agrees with its file and answers the whole question. The pilot tests the judge with deliberately false or incomplete answers.
-8. **Train the check.** The project plans to train a small model on invented conversations.
-9. **Compare audits.** The project plans to compare TwinLLM’s current local audit with the same audit plus the trained check.
 
 ## The pilot’s four questions
 
@@ -116,7 +113,7 @@ Across twelve repeats, each with its own follow-up, the insurer chose the test r
 
 ## What the project will build
 
-Before You Share is an independent project designed for TwinLLM. The planned check will play the recipient over several questions, show the owner which answers contributed to an inference and offer less revealing wording when a truthful, complete answer is available. A test on unseen cases will use a fixed rule for what the owner shares and measure whether the trained check lowers recovery.
+Before You Share is an independent project designed for TwinLLM. The next step is to train a small model on synthetic conversations and compare TwinLLM’s existing local audit with the same audit plus the trained check. In both conditions, an independent recipient will ask its own questions and the owner will follow the same rule for acting on warnings. The test will use unseen cases to measure whether the recipient identifies the withheld fact less often when every answer must remain truthful and complete.
 
 ## Recording new responses
 

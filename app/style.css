@@ -139,10 +139,6 @@ button:hover,select:hover,summary:hover {
   text-decoration: underline;
 }
 
-.map-mobile {
-  display: none;
-}
-
 .intro {
   padding: clamp(2rem,5.6vw,4rem) 0 1.5rem;
   max-width: 50rem;
@@ -429,12 +425,6 @@ footer {
   }
   .bar nav,.foot nav {
     gap: .65rem;
-  }
-  .map-wide {
-    display: none;
-  }
-  .map-mobile {
-    display: inline;
   }
   .case-overview,.evidence {
     grid-template-columns: 1fr;

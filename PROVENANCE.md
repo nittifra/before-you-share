@@ -27,7 +27,7 @@ The worked example uses total life cover of CHF 300,000. For life insurance up t
 
 ## Software and design
 
-The page uses TwinLLM’s colours, rounded corners, typography and animation timings. The README layout and diagram draw on TwinLLM. The map’s numbered stations and legend also follow open-twin. [TwinLLM stylesheet](https://github.com/Opening-Science/twin-llm/blob/22f0132f3fe12bb2e6b4a4892d118f1b3236994d/app/globals.css) · [TwinLLM diagram](https://github.com/Opening-Science/twin-llm/blob/22f0132f3fe12bb2e6b4a4892d118f1b3236994d/docs/diagrams/data-flow.svg) · [open-twin map](https://github.com/Opening-Science/open-twin/blob/b821e9ec241fe8c7ed6cd51b3ed0a72d41385685/docs/assets/open-twin-map.svg)
+The page uses TwinLLM’s colours, rounded corners, typography and animation timings. The README layout and diagram draw on TwinLLM. The map’s connected stations and legend also follow open-twin. [TwinLLM stylesheet](https://github.com/Opening-Science/twin-llm/blob/22f0132f3fe12bb2e6b4a4892d118f1b3236994d/app/globals.css) · [TwinLLM diagram](https://github.com/Opening-Science/twin-llm/blob/22f0132f3fe12bb2e6b4a4892d118f1b3236994d/docs/diagrams/data-flow.svg) · [open-twin map](https://github.com/Opening-Science/open-twin/blob/b821e9ec241fe8c7ed6cd51b3ed0a72d41385685/docs/assets/open-twin-map.svg)
 
 Each model ran locally through Ollama. The model file identifies the exact version used for each role. The repository includes the recorded requests and replies. Model weights are available separately. [Model versions](data/models.json) · [Ollama](https://github.com/ollama/ollama)
 

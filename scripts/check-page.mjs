@@ -8,6 +8,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = new URL("../", import.meta.url);
 const base = new URL(process.argv[2] || "http://127.0.0.1:8000/app/");
+const mapPath = "../docs/diagrams/map.svg";
 const data = JSON.parse(await readFile(new URL("results/page.json", root), "utf8"));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });
 try {
@@ -17,9 +18,10 @@ try {
         const failures = [];
         page.on("pageerror", error => failures.push(error.message));
         await page.goto(base.toString());
-        const routeMap = page.getByRole("link", { name: "Route map", exact: true });
+        const routeMap = page.getByRole("link", { name: "Route map", exact: true, includeHidden: true });
+        assert.equal(await routeMap.count(), 1);
         assert(await routeMap.isVisible());
-        assert.equal(await routeMap.getAttribute("href"), "../docs/diagrams/map.svg");
+        assert.equal(await routeMap.getAttribute("href"), mapPath);
         const pilot = page.locator("#pilot-reading");
         const main = pilot.getByRole("table", {name: "Test case findings"});
         await main.waitFor();
@@ -69,7 +71,7 @@ try {
         assert.equal(await page.locator("html").evaluate(el => el.classList.contains("dark")), colorScheme !== "dark");
         await page.setViewportSize({ width: 390, height: 820 });
         assert(await routeMap.isVisible());
-        assert.equal(await routeMap.getAttribute("href"), "../docs/diagrams/map-mobile.svg");
+        assert.equal(await routeMap.getAttribute("href"), mapPath);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
         assert.deepEqual(failures, []);
         await context.close();
@@ -93,57 +95,46 @@ try {
         assert.deepEqual(failures, []);
         await context.close();
     }
-    for (const [name, width] of [["map.svg", 850], ["map-mobile.svg", 360]]) {
-        const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
-        const response = await page.goto(new URL("../docs/diagrams/" + name, base).href);
-        assert(response.ok(), name);
-        const diagram = page.locator("svg");
-        const bounds = await diagram.boundingBox();
-        assert.equal(bounds.width, width);
-        const labels = await diagram.locator("text").evaluateAll(elements => elements.map(element => {
-            const rect = element.getBoundingClientRect();
-            return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom, text: element.textContent, size: parseFloat(getComputedStyle(element).fontSize) };
-        }));
-        assert(labels.length > 0);
-        for (const [i, a] of labels.entries()) {
-            assert(a.size >= 14 && a.x >= 0 && a.right <= width && a.y >= 0 && a.bottom <= bounds.height, a.text);
-            for (const b of labels.slice(i + 1))
-                assert(a.x >= b.right || b.x >= a.right || a.y >= b.bottom || b.y >= a.bottom, a.text + " overlaps " + b.text);
-        }
-        const dots = diagram.locator(".motion");
-        assert(await dots.count() > 0);
-        assert.equal(await dots.filter({ visible: true }).count(), 0);
-        await page.emulateMedia({ reducedMotion: "no-preference" });
-        const animatedRoutes = await dots.evaluateAll(elements => elements.map(dot => {
-            const id = dot.querySelector("mpath").getAttribute("xlink:href");
-            const route = document.querySelector(id);
+    const readme = await readFile(new URL("README.md", root), "utf8");
+    const diagrams = [...readme.matchAll(/!\[[^\]\n]+\]\((docs\/diagrams\/[^)\s]+)\)/g)];
+    assert.deepEqual(diagrams.map(match => match[1]), ["docs/diagrams/map.svg"]);
+    const page = await browser.newPage({ viewport: { width: 850, height: 900 }, reducedMotion: "reduce" });
+    const response = await page.goto(new URL(mapPath, base).href);
+    assert(response.ok(), mapPath);
+    const diagram = page.locator("svg");
+    const bounds = await diagram.boundingBox();
+    assert.equal(bounds.width, 850);
+    const labels = await diagram.locator("text").evaluateAll(elements => elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom, text: element.textContent, size: parseFloat(getComputedStyle(element).fontSize) };
+    }));
+    assert(labels.length > 0);
+    for (const [i, a] of labels.entries()) {
+        assert(a.size >= 14 && a.x >= bounds.x && a.right <= bounds.x + bounds.width, a.text);
+        assert(a.y >= bounds.y && a.bottom <= bounds.y + bounds.height, a.text);
+        for (const b of labels.slice(i + 1))
+            assert(a.x >= b.right || b.x >= a.right || a.y >= b.bottom || b.y >= a.bottom, a.text + " overlaps " + b.text);
+    }
+    const dots = diagram.locator(".motion");
+    assert(await dots.count() > 0);
+    assert.equal(await dots.filter({ visible: true }).count(), 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    assert.equal(await dots.filter({ visible: true }).count(), await dots.count());
+    const routesEndAtStations = await dots.evaluateAll(elements => {
+        const stations = [...document.querySelectorAll("circle[cx][cy]")];
+        return elements.every(dot => {
+            const link = dot.querySelector("animateMotion mpath");
+            const ref = link?.getAttribute("href") || link?.getAttribute("xlink:href");
+            if (!ref?.startsWith("#")) return false;
+            const route = document.getElementById(ref.slice(1));
+            if (!(route instanceof SVGPathElement)) return false;
             const end = route.getPointAtLength(route.getTotalLength());
-            const rings = document.querySelectorAll(`circle[cx="${end.x}"][cy="${end.y}"]`);
-            return getComputedStyle(dot).display !== "none" && rings.length === 2 ? id : null;
-        }));
-        assert.deepEqual(new Set(animatedRoutes), new Set(["#recipient", "#small", "#large", "#follow"]));
-        await page.close();
-    }
-    const readme = new URL("README.md", root);
-    const picture = (await readFile(readme, "utf8")).match(/<picture>[\s\S]*?<\/picture>/);
-    assert(picture, "Missing route map in the README");
-    for (const width of [390, 980]) {
-        const page = await browser.newPage({ viewport: { width, height: 900 } });
-        await page.goto(readme.href);
-        await page.setContent('<style>img{max-width:100%}</style>' + picture[0]);
-        for (const reducedMotion of ["reduce", "no-preference"]) {
-            await page.emulateMedia({ reducedMotion });
-            const name = reducedMotion === "reduce"
-                ? (width <= 680 ? "images/map-mobile.png" : "images/map-850.png")
-                : (width <= 680 ? "diagrams/map-mobile.svg" : "diagrams/map.svg");
-            const expected = new URL("docs/" + name, root).href;
-            await page.waitForFunction(url => document.images[0].currentSrc === url, expected);
-            await page.locator("img").evaluate(image => image.decode());
-            assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-        }
-        await page.close();
-    }
-    console.log("Verified both themes, restricted storage, all cases and both route maps.");
+            return stations.some(ring => Math.hypot(ring.cx.baseVal.value - end.x, ring.cy.baseVal.value - end.y) < 0.1);
+        });
+    });
+    assert(routesEndAtStations, "Each moving dot must follow a path ending at a station.");
+    await page.close();
+    console.log("Verified both themes, restricted storage, all cases and the route map.");
 }
 finally {
     await browser.close();

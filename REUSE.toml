@@ -15,7 +15,7 @@ SPDX-FileCopyrightText = "2026 Before You Share contributors"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["docs/images/*.png", "docs/images/*.svg", "docs/diagrams/*.svg", "results/*.md"]
+path = ["docs/images/*.svg", "docs/diagrams/*.svg", "results/*.md"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Before You Share contributors"
 SPDX-License-Identifier = "CC-BY-4.0"

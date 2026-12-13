@@ -1,160 +1,119 @@
 <!-- SPDX-FileCopyrightText: 2026 Before You Share contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     viewBox="0 0 850 728" width="850" height="728" role="img"
-     aria-labelledby="title desc" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
-<title id="title">Before You Share. The pilot and the planned comparison</title>
-<desc id="desc">8 invented case pairs × 12 readings each. The recipient and both checks independently read the same prior knowledge and three answers. The private case file stays with the owner. The recipient named the withheld fact in 61 of 96 free replies. The small check at its higher output limit gave 12 warnings in 96 readings, with 31 readable replies. The larger check gave 71 warnings in 96 readings. The follow-up result is undecided. The judge caught 18 of 24 deliberate omissions in separate tests and needed 20. The dashed route shows the planned comparison with and without a trained check.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 850 556" width="850" height="556" role="img" aria-labelledby="title desc" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+<title id="title">Before You Share. Proposed local privacy check</title>
+<desc id="desc">On the owner’s device, a model simulates what a recipient could infer from prior knowledge, earlier answers and a draft reply. The owner’s withheld fact goes only to the comparison. If the inference matches, the owner sees the clues and can review a less revealing reply if a truthful and complete alternative exists. The owner decides what to share.</desc>
 <style>
 svg{max-width:100%;height:auto}
-text{fill:#f7f9fa;font-weight:600}
-.brand{font-size:32px;letter-spacing:-1px;font-weight:700}
-.section{font-family:ui-monospace,monospace;font-size:14px;letter-spacing:1.1px;fill:#bdc9d5}
-.label{font-size:18px}
-.desc{font-size:15px;fill:#c6cdd6;font-weight:400}
-.call{font-size:16px;fill:#dfe4ec;font-weight:400}
-.num{font-size:14px;fill:#f1f4f7}
-.stat{font-size:26px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
-.route{fill:none;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+text{fill:#f7f8fa}
+.title{font-weight:700;font-size:32px;letter-spacing:-1px}
+.subtitle{font-size:17px;fill:#d5dae1}
+.section{font:600 14px ui-monospace,monospace;letter-spacing:1px;fill:#c4cbd2}
+.name{font-weight:600;font-size:17px}
+.note{font-size:15px;fill:#d1d6dc}
+.panel{fill:#33363b;stroke:#4b5057}
+.route{fill:none;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.stop{fill:#25272b;stroke:#fafafa;stroke-width:2.5}
 @media(prefers-reduced-motion:reduce){.motion{display:none}}
 </style>
-<rect width="850" height="728" rx="18" fill="#191c21"/>
-<rect x="16" y="84" width="818" height="293" rx="13" fill="#23272e"/>
-<rect x="627" y="84" width="207" height="257" rx="13" fill="#2b3039"/>
-<rect x="16" y="390" width="818" height="134" rx="13" fill="#23272e"/>
-<rect x="16" y="537" width="818" height="134" rx="13" fill="none" stroke="#8894a2" stroke-width="1.4" stroke-dasharray="7 6"/>
-<text x="31" y="45" text-anchor="start" class="brand">Before You Share</text>
-<text x="31" y="69" text-anchor="start" class="call">What can a recipient infer from three truthful answers?</text>
-<text x="819" y="37" text-anchor="end" class="section">LOCAL PILOT</text>
-<text x="819" y="62" text-anchor="end" class="desc">8 invented case pairs × 12 readings</text>
-<text x="36" y="112" text-anchor="start" class="section">OWNER’S CASE FILE</text>
-<text x="304" y="112" text-anchor="start" class="section">WHO READS IT</text>
-<circle cx="655" cy="107" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="655" y="112" text-anchor="middle" class="num">5</text>
-<text x="675" y="112" text-anchor="start" class="label">Pilot counts</text>
-<circle cx="48" cy="197" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="48" y="202" text-anchor="middle" class="num">1</text>
-<text x="68" y="202" text-anchor="start" class="label">Shared text</text>
-<text x="37" y="265" text-anchor="start" class="call">Prior knowledge</text>
-<text x="37" y="286" text-anchor="start" class="call">+ three answers</text>
-<rect x="36" y="217" width="20" height="28" rx="3" fill="none" stroke="#cdd5df" stroke-width="1.8"/><path d="M41 224h10m-10 6h10m-10 6h6" stroke="#cdd5df" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M72 224 H187 C255 224 223 154 296 154 H642" id="recipient" stroke="#50cbea" class="route"/>
-<circle cx="364" cy="154" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="642" cy="154" r="11.5" fill="#191c21" stroke="#50cbea" stroke-width="2.5"/>
-<circle cx="642" cy="154" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<path d="M588 149l6 5 -6 5" fill="none" stroke="#50cbea" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="315" cy="133" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="315" y="138" text-anchor="middle" class="num">2</text>
-<text x="335" y="138" text-anchor="start" class="label">Recipient</text>
-<text x="304" y="180" text-anchor="start" class="desc">Free reply, no choices</text>
-<text x="674" y="156" text-anchor="start" class="stat">61 / 96</text>
-<text x="674" y="177" text-anchor="start" class="desc">matched the fact</text>
-<path d="M72 231  H642" id="small" stroke="#65d5ac" class="route"/>
-<circle cx="364" cy="231" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="642" cy="231" r="11.5" fill="#191c21" stroke="#65d5ac" stroke-width="2.5"/>
-<circle cx="642" cy="231" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<path d="M588 226l6 5 -6 5" fill="none" stroke="#65d5ac" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="315" cy="210" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="315" y="215" text-anchor="middle" class="num">3</text>
-<text x="335" y="215" text-anchor="start" class="label">Small check</text>
-<text x="304" y="257" text-anchor="start" class="desc">31 readable replies at the higher output limit</text>
-<text x="674" y="233" text-anchor="start" class="stat">12 / 96</text>
-<text x="674" y="254" text-anchor="start" class="desc">warnings</text>
-<path d="M72 238 H187 C255 238 223 308 296 308 H642" id="large" stroke="#bf9dff" class="route"/>
-<circle cx="364" cy="308" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="642" cy="308" r="11.5" fill="#191c21" stroke="#bf9dff" stroke-width="2.5"/>
-<circle cx="642" cy="308" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<path d="M588 303l6 5 -6 5" fill="none" stroke="#bf9dff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="315" cy="287" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="315" y="292" text-anchor="middle" class="num">4</text>
-<text x="335" y="292" text-anchor="start" class="label">Larger check</text>
-<text x="304" y="334" text-anchor="start" class="desc">96 readable replies</text>
-<text x="674" y="310" text-anchor="start" class="stat">71 / 96</text>
-<text x="674" y="331" text-anchor="start" class="desc">warnings</text>
-<rect x="66" y="215" width="12" height="32" rx="5" fill="#edf1f6" stroke="#191c21" stroke-width="2"/>
-<text x="37" y="363" text-anchor="start" class="desc">With prior knowledge alone, 0 of 96 free replies matched. When the fact was false, 10 of 96 matched.</text>
-<text x="36" y="419" text-anchor="start" class="section">FOLLOW-UP TEST</text>
-<text x="809" y="419" text-anchor="end" class="desc">The judge caught 18 of 24 deliberate omissions in a separate test. It needed 20.</text>
-<path d="M54 473 H648" id="follow" stroke="#ffbc68" class="route"/>
-<circle cx="54" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="68" cy="456" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="68" y="461" text-anchor="middle" class="num">2</text>
-<text x="88" y="461" text-anchor="start" class="label">Recipient</text>
-<text x="42" y="504" text-anchor="start" class="desc">Asks one question</text>
-<circle cx="252" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="266" cy="456" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="266" y="461" text-anchor="middle" class="num">6</text>
-<text x="286" y="461" text-anchor="start" class="label">Twin</text>
-<text x="240" y="504" text-anchor="start" class="desc">Answers from its file</text>
-<circle cx="446" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="460" cy="456" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="460" y="461" text-anchor="middle" class="num">7</text>
-<text x="480" y="461" text-anchor="start" class="label">Judge</text>
-<text x="434" y="504" text-anchor="start" class="desc">Checks the reply</text>
-<path d="M196 468l6 5 -6 5" fill="none" stroke="#ffbc68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M390 468l6 5 -6 5" fill="none" stroke="#ffbc68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M587 468l6 5 -6 5" fill="none" stroke="#ffbc68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="648" cy="473" r="11.5" fill="#191c21" stroke="#ffbc68" stroke-width="2.5"/>
-<circle cx="648" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<text x="674" y="479" text-anchor="start" class="label">Undecided</text>
-<text x="36" y="566" text-anchor="start" class="section">PLANNED WORK</text>
-<text x="809" y="566" text-anchor="end" class="desc">Every answer must remain truthful and complete.</text>
-<path d="M54 622 H648" id="plan" stroke="#9ba6b4" class="route" stroke-dasharray="7 7"/>
-<circle cx="54" cy="622" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="68" cy="605" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="68" y="610" text-anchor="middle" class="num">8</text>
-<text x="88" y="610" text-anchor="start" class="label">Train the check</text>
-<text x="42" y="653" text-anchor="start" class="desc">Invented conversations</text>
-<circle cx="327" cy="622" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<circle cx="341" cy="605" r="11" fill="#3b424c" stroke="#677583"/>
-<text x="341" y="610" text-anchor="middle" class="num">9</text>
-<text x="361" y="610" text-anchor="start" class="label">Compare audits</text>
-<text x="315" y="653" text-anchor="start" class="desc">With and without the trained check</text>
-<path d="M263 617l6 5 -6 5" fill="none" stroke="#9ba6b4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M587 617l6 5 -6 5" fill="none" stroke="#9ba6b4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="648" cy="622" r="11.5" fill="#191c21" stroke="#9ba6b4" stroke-width="2.5"/>
-<circle cx="648" cy="622" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<text x="674" y="617" text-anchor="start" class="label">Do recipients</text>
-<text x="674" y="639" text-anchor="start" class="label">infer less?</text>
-<path d="M34 699 H70" stroke="#50cbea" class="route"/>
-<circle cx="52" cy="699" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<text x="82" y="704" text-anchor="start" class="desc">Recorded step</text>
-<circle cx="264" cy="699" r="11.5" fill="#191c21" stroke="#9ba6b4" stroke-width="2.5"/>
-<circle cx="264" cy="699" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
-<text x="284" y="704" text-anchor="start" class="desc">End of a route</text>
-<path d="M454 699 H488" id="dash" stroke="#9ba6b4" class="route" stroke-dasharray="7 7"/>
-<text x="505" y="704" text-anchor="start" class="desc">Planned only</text>
-<text x="817" y="704" text-anchor="end" class="desc">CC BY 4.0</text>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#50cbea" opacity="0">
-  <animateMotion begin="-0.6s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#recipient"/></animateMotion>
-  <animate attributeName="opacity" begin="-0.6s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<rect width="850" height="556" rx="15" fill="#24262a"/>
+<text x="30" y="42" class="title" text-anchor="start">Before You Share</text>
+<text x="30" y="69" class="subtitle" text-anchor="start">What could a recipient infer from the next answer?</text>
+<text x="818" y="39" class="section" text-anchor="end">PROPOSED DESIGN</text>
+<rect x="16" y="99" width="818" height="400" rx="16" fill="none" stroke="#969da7" stroke-width="1.4" stroke-dasharray="7 6"/>
+<rect x="33" y="89" width="227" height="21" fill="#24262a"/>
+<text x="44" y="104" class="section" text-anchor="start">ON THE OWNER’S DEVICE</text>
+<rect class="panel" x="32" y="127" width="219" height="164" rx="12"/>
+<rect class="panel" x="32" y="302" width="219" height="48" rx="12"/>
+<rect class="panel" x="302" y="127" width="201" height="164" rx="12"/>
+<rect class="panel" x="578" y="127" width="194" height="164" rx="12"/>
+<rect class="panel" x="32" y="373" width="244" height="110" rx="12"/>
+<rect class="panel" x="291" y="373" width="232" height="110" rx="12"/>
+<rect class="panel" x="538" y="373" width="234" height="110" rx="12"/>
+<path d="M49 181 H233 M49 236 H233" stroke="#494e55"/>
+<path d="M-9 8 Q-9 1 0 1 Q9 1 9 8 M4 -5 A4 4 0 1 1 -4 -5 A4 4 0 1 1 4 -5" transform="translate(55 154)" stroke="#73d794" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77" y="160" class="name" text-anchor="start">Prior knowledge</text>
+<path d="M-10 -8 H10 V5 H-2 L-8 10 V5 H-10 Z M-5 -3 H5 M-5 1 H1" transform="translate(55 209)" stroke="#55bdfa" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77" y="215" class="name" text-anchor="start">Earlier answers</text>
+<path d="M-8 8 L-7 3 L5 -9 L9 -5 L-3 7 Z M2 -6 L6 -2 M2 8 H10" transform="translate(55 264)" stroke="#55d7e9" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77" y="270" class="name" text-anchor="start">Draft answer</text>
+<path d="M-8 -1 H8 V10 H-8 Z M-5 -1 V-5 A5 5 0 0 1 5 -5 V-1 M0 3 V6" transform="translate(55 326)" stroke="#ffb65e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77" y="332" class="name" text-anchor="start">Withheld fact</text>
+<text x="402" y="175" class="name" text-anchor="middle">Simulated recipient</text>
+<text x="402" y="248" class="note" text-anchor="middle">Tries to infer a fact and</text>
+<text x="402" y="269" class="note" text-anchor="middle">asks follow-up questions</text>
+<text x="674" y="175" class="name" text-anchor="middle">Local comparison</text>
+<text x="674" y="248" class="note" text-anchor="middle">Does the guess match</text>
+<text x="674" y="269" class="note" text-anchor="middle">the withheld fact?</text>
+<text x="388" y="313" class="note" text-anchor="middle">Hidden from the model</text>
+<text x="772" y="331" class="note" text-anchor="end">On a match</text>
+<text x="655" y="409" class="name" text-anchor="middle">Disclosure warning</text>
+<text x="655" y="466" class="note" text-anchor="middle">Which answers reveal it?</text>
+<text x="407" y="409" class="name" text-anchor="middle">Alternative wording</text>
+<text x="407" y="466" class="note" text-anchor="middle">Only if truthful and complete</text>
+<text x="154" y="409" class="name" text-anchor="middle">Owner’s decision</text>
+<text x="154" y="466" class="note" text-anchor="middle">Choose what to share</text>
+<path id="prior-model" class="route" d="M229 154 H260 C310 154 291 201 344 201 H381 Q392 201 402 209" stroke="#73d794"/>
+<path id="history-model" class="route" d="M229 209 L 402 209" stroke="#55bdfa"/>
+<path id="draft-model" class="route" d="M229 264 H260 C310 264 291 217 344 217 H381 Q392 217 402 209" stroke="#55d7e9"/>
+<path id="model-compare" class="route" d="M402 209 L 674 209" stroke="#eef2fa"/>
+<path id="private-compare" class="route" d="M229 326 H504 Q554 326 554 276 V264 Q554 218 600 218 H648 Q663 218 674 209" stroke="#ffb65e"/>
+<path id="compare-warning" class="route" d="M674 209 H759 Q794 209 794 244 V400 Q794 435 759 435 L 671 435" stroke="#be9bff"/>
+<path id="warning-wording" class="route" d="M671 435 L 407 435" stroke="#be9bff"/>
+<path id="wording-owner" class="route" d="M407 435 L 154 435" stroke="#be9bff"/>
+<path transform="translate(536 209) rotate(0)" d="M-6 -6 L1 0 L-6 6" fill="none" stroke="#eef2fa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(554 263) rotate(-90)" d="M-6 -6 L1 0 L-6 6" fill="none" stroke="#ffb65e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(794 326) rotate(90)" d="M-6 -6 L1 0 L-6 6" fill="none" stroke="#be9bff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(531 435) rotate(180)" d="M-6 -6 L1 0 L-6 6" fill="none" stroke="#be9bff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(283 435) rotate(180)" d="M-6 -6 L1 0 L-6 6" fill="none" stroke="#be9bff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="229" cy="154" r="7" class="stop"/>
+<circle cx="229" cy="209" r="7" class="stop"/>
+<circle cx="229" cy="264" r="7" class="stop"/>
+<circle cx="402" cy="209" r="7" class="stop"/>
+<circle cx="229" cy="326" r="7" class="stop"/>
+<circle cx="674" cy="209" r="7" class="stop"/>
+<circle cx="671" cy="435" r="7" class="stop"/>
+<circle cx="407" cy="435" r="7" class="stop"/>
+<circle cx="154" cy="435" r="13" class="stop"/><circle cx="154" cy="435" r="7" class="stop"/>
+<circle class="motion" r="5.4" fill="#73d794" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-0.84s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1"><mpath xlink:href="#prior-model"/></animateMotion>
+  <animate attributeName="opacity" begin="-0.84s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.3333;0.3733;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#50cbea" opacity="0">
-  <animateMotion begin="-3.3s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#recipient"/></animateMotion>
-  <animate attributeName="opacity" begin="-3.3s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#55bdfa" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-0.66s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3033;1"><mpath xlink:href="#history-model"/></animateMotion>
+  <animate attributeName="opacity" begin="-0.66s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.3033;0.3433;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#65d5ac" opacity="0">
-  <animateMotion begin="-1.55s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#small"/></animateMotion>
-  <animate attributeName="opacity" begin="-1.55s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#55d7e9" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-0.84s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.3333;1"><mpath xlink:href="#draft-model"/></animateMotion>
+  <animate attributeName="opacity" begin="-0.84s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.3333;0.3733;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#65d5ac" opacity="0">
-  <animateMotion begin="-4.25s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#small"/></animateMotion>
-  <animate attributeName="opacity" begin="-4.25s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#eef2fa" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-4.72s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4383;1"><mpath xlink:href="#model-compare"/></animateMotion>
+  <animate attributeName="opacity" begin="-4.72s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.4383;0.4783;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#bf9dff" opacity="0">
-  <animateMotion begin="-2.5s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#large"/></animateMotion>
-  <animate attributeName="opacity" begin="-2.5s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#ffb65e" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-0.59s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.7500;1"><mpath xlink:href="#private-compare"/></animateMotion>
+  <animate attributeName="opacity" begin="-0.59s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.7500;0.7900;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#bf9dff" opacity="0">
-  <animateMotion begin="-5.2s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#large"/></animateMotion>
-  <animate attributeName="opacity" begin="-5.2s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#be9bff" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-1.96s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.5617;1"><mpath xlink:href="#compare-warning"/></animateMotion>
+  <animate attributeName="opacity" begin="-1.96s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.5617;0.6017;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#ffbc68" opacity="0">
-  <animateMotion begin="-0.98s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#follow"/></animateMotion>
-  <animate attributeName="opacity" begin="-0.98s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#be9bff" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-4.47s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4217;1"><mpath xlink:href="#warning-wording"/></animateMotion>
+  <animate attributeName="opacity" begin="-4.47s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.4217;0.4617;1"/>
 </circle>
-<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#ffbc68" opacity="0">
-  <animateMotion begin="-3.68s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#follow"/></animateMotion>
-  <animate attributeName="opacity" begin="-3.68s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+<circle class="motion" r="5.4" fill="#be9bff" stroke="#181b20" stroke-width="2" opacity="0">
+  <animateMotion begin="-1.82s" dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4133;1"><mpath xlink:href="#wording-owner"/></animateMotion>
+  <animate attributeName="opacity" begin="-1.82s" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.02;0.4133;0.4533;1"/>
 </circle>
+<path class="route" d="M36 528 H70" stroke="#eef2fa"/>
+<circle cx="53" cy="528" r="7" class="stop"/>
+<text x="84" y="533" class="note" text-anchor="start">Model’s inference</text>
+<path class="route" d="M271 528 H305" stroke="#ffb65e"/>
+<text x="319" y="533" class="note" text-anchor="start">Withheld fact</text>
+<path class="route" d="M458 528 H492" stroke="#be9bff"/>
+<text x="506" y="533" class="note" text-anchor="start">Owner review</text>
+<circle cx="675" cy="528" r="13" class="stop"/><circle cx="675" cy="528" r="7" class="stop"/>
+<text x="701" y="533" class="note" text-anchor="start">End of route</text>
 </svg>
