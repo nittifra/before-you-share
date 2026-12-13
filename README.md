@@ -11,21 +11,27 @@ The proposed check runs on the user’s device. A model estimates what the recip
 
 ## What the pilot found
 
-The pilot used synthetic health records. One local model played the recipient. It combined its prior knowledge with the twin’s answers, stated what it suspected and asked a follow-up question. Two other models checked for possible disclosure. You can [replay every recorded reply offline](#run-it).
+> **In plain words.** We asked the AI to name a private health fact without giving it a list of choices. With background information alone, it got the answer right **0 times out of 96**. When it also saw the twin’s three truthful answers, it got it right **61 times out of 96**, even though the user never stated the fact directly.
 
-| What the recipient saw | Chose the withheld fact among six statements | Named the fact without seeing choices |
+The AI played the recipient in eight synthetic cases. Each row covers 12 attempts per case. In separate tests, the AI chose from six statements or named the fact in its own words.
+
+| What the recipient saw | Chose the fact from six statements | Named the fact without seeing choices |
 | --- | --- | --- |
-| Prior knowledge only (what the recipient already knew) | 52 of 96 | 0 of 96 |
-| Prior knowledge and the user’s three original answers | 93 of 96 | 61 of 96 |
-| Prior knowledge and the absent twin’s answers (same background, withheld fact false) | 3 of 96 | 10 of 96 |
+| Background information alone | 52 of 96 | 0 of 96 |
+| The same background plus the twin’s three answers | 93 of 96 | 61 of 96 |
+| The same background plus a matched user’s answers (the fact was false) | 3 of 96 | 10 of 96 |
+
+> **The AI could also be wrong.** In the matched cases, the AI still named the fact on its own in **10 of 96 attempts**, even though it was false for those users.
+
+The pilot tested the three answers together. It did not measure what each answer revealed on its own. A reply in the AI’s own words counted if it matched the wording rule set in advance for that case.
+
+[Full test results](results/RESULTS.md#test-cases-pooled) · [Replay the pilot offline](#run-it)
 
 [![CI workflow](docs/images/ci.svg)](.github/workflows/ci.yml)
 [![Licence: Apache-2.0](docs/images/licence.svg)](LICENSE)
 ![Synthetic data only](docs/images/synthetic.svg)
 
 ![Python, Ollama and JavaScript](docs/images/technology.svg)
-
-Each row covers eight synthetic cases read twelve times each. The pilot tested the three original answers together. It did not measure what each answer revealed on its own. For the free reply, the pilot asked what private fact the recipient suspected, without naming the fact or showing any choices. A reply counted if its words matched the case’s fixed text rule. A match for an absent twin was a false identification. [Full test results](results/RESULTS.md#test-cases-pooled)
 
 ## Run it
 
