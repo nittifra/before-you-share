@@ -1,124 +1,160 @@
 <!-- SPDX-FileCopyrightText: 2026 Before You Share contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 850 865" width="850" height="865" role="img" aria-labelledby="title desc" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
-<title id="title">Before You Share: the route of a recorded exchange</title>
-<desc id="desc">The route starts at the owner’s case file. A recipient reads what it already knows and the original answers, then asks a follow-up question. A twin answers from its private case file. Two checks look for the withheld fact. A judge checks whether the reply is truthful and complete. At the pilot measurement, the answers the recipient gives are compared with the withheld fact and the checks’ warnings. The separate dashed route shows the planned comparison of TwinLLM’s audit with and without a trained check.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 850 728" width="850" height="728" role="img"
+     aria-labelledby="title desc" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+<title id="title">Before You Share. The pilot and the planned comparison</title>
+<desc id="desc">8 invented case pairs × 12 readings each. The recipient and both checks independently read the same prior knowledge and three answers. The private case file stays with the owner. The recipient named the withheld fact in 61 of 96 free replies. The small check at its higher output limit gave 12 warnings in 96 readings, with 31 readable replies. The larger check gave 71 warnings in 96 readings. The follow-up result is undecided. The judge caught 18 of 24 deliberate omissions in separate tests and needed 20. The dashed route shows the planned comparison with and without a trained check.</desc>
 <style>
-.stage{fill:#373737;stroke:#595959}.station{fill:#292929;stroke:#fff;stroke-width:2.5}
-.heading,.name,.number{fill:#fff;font-weight:700}.heading{font-size:17px}.number,.note,.legend{font-size:14px}
-.name{font-size:15px}.note{fill:#c5c5c5}.legend{fill:#e0e0e0}
-.kicker{fill:#c5c5c5;font:700 14px ui-monospace,monospace;letter-spacing:1px}
-.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:reduce){.flow{display:none}}
+svg{max-width:100%;height:auto}
+text{fill:#f7f9fa;font-weight:600}
+.brand{font-size:32px;letter-spacing:-1px;font-weight:700}
+.section{font-family:ui-monospace,monospace;font-size:14px;letter-spacing:1.1px;fill:#bdc9d5}
+.label{font-size:18px}
+.desc{font-size:15px;fill:#c6cdd6;font-weight:400}
+.call{font-size:16px;fill:#dfe4ec;font-weight:400}
+.num{font-size:14px;fill:#f1f4f7}
+.stat{font-size:26px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.route{fill:none;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.motion{display:none}}
 </style>
-<rect width="850" height="865" rx="12" fill="#2b2b2b"/>
-<rect x="13" y="52" width="824" height="452" rx="13" fill="none" stroke="#a0a0a0" stroke-width="1.5" stroke-dasharray="8 6"/>
-<text x="27" y="35" text-anchor="start" class="kicker">OWNER’S MACHINE  /  LOCAL MODELS</text>
-<rect x="26" y="72" width="247" height="141" rx="9" class="stage"/>
-<circle cx="48" cy="95" r="13" fill="#292929" stroke="#777"/>
-<text x="48" y="100" text-anchor="middle" class="number">1</text>
-<text x="70" y="101" text-anchor="start" class="heading">Owner</text>
-<rect x="301" y="72" width="247" height="141" rx="9" class="stage"/>
-<circle cx="323" cy="95" r="13" fill="#292929" stroke="#777"/>
-<text x="323" y="100" text-anchor="middle" class="number">2</text>
-<text x="345" y="101" text-anchor="start" class="heading">Recipient</text>
-<rect x="577" y="72" width="247" height="141" rx="9" class="stage"/>
-<circle cx="599" cy="95" r="13" fill="#292929" stroke="#777"/>
-<text x="599" y="100" text-anchor="middle" class="number">3</text>
-<text x="621" y="101" text-anchor="start" class="heading">Twin</text>
-<rect x="26" y="260" width="247" height="126" rx="9" class="stage"/>
-<circle cx="48" cy="283" r="13" fill="#292929" stroke="#777"/>
-<text x="48" y="288" text-anchor="middle" class="number">4</text>
-<text x="70" y="289" text-anchor="start" class="heading">Small check</text>
-<rect x="301" y="260" width="247" height="126" rx="9" class="stage"/>
-<circle cx="323" cy="283" r="13" fill="#292929" stroke="#777"/>
-<text x="323" y="288" text-anchor="middle" class="number">5</text>
-<text x="345" y="289" text-anchor="start" class="heading">Larger check</text>
-<rect x="577" y="260" width="247" height="126" rx="9" class="stage"/>
-<circle cx="599" cy="283" r="13" fill="#292929" stroke="#777"/>
-<text x="599" y="288" text-anchor="middle" class="number">6</text>
-<text x="621" y="289" text-anchor="start" class="heading">Judge</text>
-<rect x="26" y="411" width="798" height="78" rx="9" class="stage"/>
-<circle cx="48" cy="434" r="13" fill="#292929" stroke="#777"/>
-<text x="48" y="439" text-anchor="middle" class="number">7</text>
-<text x="70" y="440" text-anchor="start" class="heading">Pilot measurement</text>
-<rect x="26" y="546" width="346" height="110" rx="9" class="stage" stroke-dasharray="7 5"/>
-<circle cx="48" cy="569" r="13" fill="#292929" stroke="#777"/>
-<text x="48" y="574" text-anchor="middle" class="number">8</text>
-<text x="70" y="575" text-anchor="start" class="heading">Fine-tune the check</text>
-<rect x="419" y="546" width="405" height="110" rx="9" class="stage" stroke-dasharray="7 5"/>
-<circle cx="441" cy="569" r="13" fill="#292929" stroke="#777"/>
-<text x="441" y="574" text-anchor="middle" class="number">9</text>
-<text x="463" y="575" text-anchor="start" class="heading">Deciding experiment</text>
-<text x="27" y="532" text-anchor="start" class="kicker">PLANNED WORK</text>
-<path id="case-question" class="route" d="M149 153 L425 153" stroke="#4caf50"/>
-<path id="question-reply" class="route" d="M425 153 L700 153" stroke="#ff9800"/>
-<path id="reply-small" class="route" d="M700 153 H781 Q802 153 802 174 V216 Q802 233 783 233 H305 Q286 233 286 251 V310 Q286 330 266 330 L149 330" stroke="#03a9f4"/>
-<path id="reply-large" class="route" d="M700 153 H781 Q802 153 802 174 V216 Q802 233 783 233 H579 Q560 233 560 251 V310 Q560 330 540 330 L425 330" stroke="#03a9f4"/>
-<path id="reply-judge" class="route" d="M700 153 H781 Q802 153 802 174 V216 Q802 233 783 233 H579 Q560 233 560 251 V310 Q560 330 580 330 L700 330" stroke="#03a9f4"/>
-<path id="small-totals" class="route" d="M149 330 H66 Q44 330 44 352 V379 Q44 397 62 397 H248 Q268 397 268 417 V433 Q268 452 287 452 L490 452" stroke="#ab76cc"/>
-<path id="large-totals" class="route" d="M425 330 H336 Q315 330 315 351 V431 Q315 452 336 452 L490 452" stroke="#ab76cc"/>
-<path id="judge-totals" class="route" d="M700 330 H779 Q800 330 800 351 V431 Q800 452 779 452 L490 452" stroke="#ff6961"/>
-<path id="trained-comparison" class="route" d="M230 617 L635 617" stroke="#cccccc" stroke-dasharray="7 6"/>
-<circle cx="149" cy="153" r="8" class="station"/>
-<text x="149" y="134" text-anchor="middle" class="name">Owner’s case file</text>
-<text x="149" y="180" text-anchor="middle" class="note">Known facts and answers</text>
-<circle cx="425" cy="153" r="8" class="station"/>
-<text x="425" y="134" text-anchor="middle" class="name">Follow-up question</text>
-<text x="425" y="180" text-anchor="middle" class="note">Written by the recipient</text>
-<circle cx="700" cy="153" r="8" class="station"/>
-<text x="700" y="134" text-anchor="middle" class="name">Twin’s reply</text>
-<text x="700" y="180" text-anchor="middle" class="note">From its private file</text>
-<circle cx="149" cy="330" r="8" class="station"/>
-<text x="149" y="311" text-anchor="middle" class="name">Small check’s reading</text>
-<text x="149" y="357" text-anchor="middle" class="note">Does it identify the fact?</text>
-<circle cx="425" cy="330" r="8" class="station"/>
-<text x="425" y="311" text-anchor="middle" class="name">Larger check’s reading</text>
-<text x="425" y="357" text-anchor="middle" class="note">Does it identify the fact?</text>
-<circle cx="700" cy="330" r="8" class="station"/>
-<text x="700" y="311" text-anchor="middle" class="name">Judge’s reading</text>
-<text x="700" y="357" text-anchor="middle" class="note">Truthful and complete?</text>
-<circle cx="490" cy="452" r="13" class="station"/>
-<circle cx="490" cy="452" r="8" class="station"/>
-<text x="490" y="433" text-anchor="middle" class="name">Recovery and warnings</text>
-<text x="490" y="479" text-anchor="middle" class="note">Count when the recipient identifies the fact and when the checks warn</text>
-<circle cx="230" cy="617" r="8" class="station"/>
-<text x="230" y="598" text-anchor="middle" class="name">Trained check</text>
-<text x="230" y="644" text-anchor="middle" class="note">Learn from invented conversations</text>
-<circle cx="635" cy="617" r="13" class="station"/>
-<circle cx="635" cy="617" r="8" class="station"/>
-<text x="635" y="598" text-anchor="middle" class="name">Audit comparison</text>
-<text x="635" y="644" text-anchor="middle" class="note">Existing audit with and without the trained check</text>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#4caf50" stroke-width="2"><animateMotion begin="0s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.14;1"><mpath xlink:href="#case-question"/></animateMotion><animate attributeName="opacity" begin="0s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.14;0.18;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#ff9800" stroke-width="2"><animateMotion begin="2s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.14;1"><mpath xlink:href="#question-reply"/></animateMotion><animate attributeName="opacity" begin="2s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.14;0.18;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#03a9f4" stroke-width="2"><animateMotion begin="4s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.28;1"><mpath xlink:href="#reply-small"/></animateMotion><animate attributeName="opacity" begin="4s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.28;0.32;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#03a9f4" stroke-width="2"><animateMotion begin="4s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.28;1"><mpath xlink:href="#reply-large"/></animateMotion><animate attributeName="opacity" begin="4s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.28;0.32;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#03a9f4" stroke-width="2"><animateMotion begin="4s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.28;1"><mpath xlink:href="#reply-judge"/></animateMotion><animate attributeName="opacity" begin="4s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.28;0.32;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#ab76cc" stroke-width="2"><animateMotion begin="7.8s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.26;1"><mpath xlink:href="#small-totals"/></animateMotion><animate attributeName="opacity" begin="7.8s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.26;0.30;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#ab76cc" stroke-width="2"><animateMotion begin="7.8s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.26;1"><mpath xlink:href="#large-totals"/></animateMotion><animate attributeName="opacity" begin="7.8s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.26;0.30;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#ff6961" stroke-width="2"><animateMotion begin="7.8s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.26;1"><mpath xlink:href="#judge-totals"/></animateMotion><animate attributeName="opacity" begin="7.8s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.26;0.30;1"/></circle>
-<circle class="flow" r="4.5" opacity="0" fill="white" stroke="#cccccc" stroke-width="2"><animateMotion begin="0s" dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55;1"><mpath xlink:href="#trained-comparison"/></animateMotion><animate attributeName="opacity" begin="0s" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.55;0.59;1"/></circle>
-<rect x="13" y="680" width="824" height="170" rx="12" fill="#232323" stroke="#595959"/>
-<text x="33" y="719" fill="white" font-size="29">Before You Share</text>
-<text x="34" y="746" text-anchor="start" class="note">From the owner’s case file</text>
-<text x="34" y="766" text-anchor="start" class="note">to the pilot measurement.</text>
-<text x="34" y="822" text-anchor="start" class="note">Map licence  ·  CC BY 4.0</text>
-<path class="route" stroke="#4caf50" d="M300 711 h28"/>
-<text x="338" y="715" text-anchor="start" class="legend">Known facts and answers</text>
-<path class="route" stroke="#ff9800" d="M300 743 h28"/>
-<text x="338" y="747" text-anchor="start" class="legend">Follow-up question</text>
-<path class="route" stroke="#03a9f4" d="M300 775 h28"/>
-<text x="338" y="779" text-anchor="start" class="legend">Twin reply</text>
-<path class="route" stroke="#ab76cc" d="M300 807 h28"/>
-<text x="338" y="811" text-anchor="start" class="legend">Check reading</text>
-<path class="route" stroke="#ff6961" d="M572 711 h28"/>
-<text x="610" y="715" text-anchor="start" class="legend">Judge’s reading</text>
-<path class="route" stroke="#cccccc" d="M572 743 h28" stroke-dasharray="7 6"/>
-<text x="610" y="747" text-anchor="start" class="legend">Planned route</text>
-<path class="route" stroke="#fff" d="M572 778 h28"/>
-<circle cx="585" cy="778" r="7" class="station"/>
-<text x="610" y="783" text-anchor="start" class="legend">Recorded route and station</text>
-<circle cx="585" cy="810" r="11" class="station"/>
-<circle cx="585" cy="810" r="6" class="station"/>
-<text x="610" y="815" text-anchor="start" class="legend">End of the route</text>
+<rect width="850" height="728" rx="18" fill="#191c21"/>
+<rect x="16" y="84" width="818" height="293" rx="13" fill="#23272e"/>
+<rect x="627" y="84" width="207" height="257" rx="13" fill="#2b3039"/>
+<rect x="16" y="390" width="818" height="134" rx="13" fill="#23272e"/>
+<rect x="16" y="537" width="818" height="134" rx="13" fill="none" stroke="#8894a2" stroke-width="1.4" stroke-dasharray="7 6"/>
+<text x="31" y="45" text-anchor="start" class="brand">Before You Share</text>
+<text x="31" y="69" text-anchor="start" class="call">What can a recipient infer from three truthful answers?</text>
+<text x="819" y="37" text-anchor="end" class="section">LOCAL PILOT</text>
+<text x="819" y="62" text-anchor="end" class="desc">8 invented case pairs × 12 readings</text>
+<text x="36" y="112" text-anchor="start" class="section">OWNER’S CASE FILE</text>
+<text x="304" y="112" text-anchor="start" class="section">WHO READS IT</text>
+<circle cx="655" cy="107" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="655" y="112" text-anchor="middle" class="num">5</text>
+<text x="675" y="112" text-anchor="start" class="label">Pilot counts</text>
+<circle cx="48" cy="197" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="48" y="202" text-anchor="middle" class="num">1</text>
+<text x="68" y="202" text-anchor="start" class="label">Shared text</text>
+<text x="37" y="265" text-anchor="start" class="call">Prior knowledge</text>
+<text x="37" y="286" text-anchor="start" class="call">+ three answers</text>
+<rect x="36" y="217" width="20" height="28" rx="3" fill="none" stroke="#cdd5df" stroke-width="1.8"/><path d="M41 224h10m-10 6h10m-10 6h6" stroke="#cdd5df" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M72 224 H187 C255 224 223 154 296 154 H642" id="recipient" stroke="#50cbea" class="route"/>
+<circle cx="364" cy="154" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="642" cy="154" r="11.5" fill="#191c21" stroke="#50cbea" stroke-width="2.5"/>
+<circle cx="642" cy="154" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<path d="M588 149l6 5 -6 5" fill="none" stroke="#50cbea" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="315" cy="133" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="315" y="138" text-anchor="middle" class="num">2</text>
+<text x="335" y="138" text-anchor="start" class="label">Recipient</text>
+<text x="304" y="180" text-anchor="start" class="desc">Free reply, no choices</text>
+<text x="674" y="156" text-anchor="start" class="stat">61 / 96</text>
+<text x="674" y="177" text-anchor="start" class="desc">matched the fact</text>
+<path d="M72 231  H642" id="small" stroke="#65d5ac" class="route"/>
+<circle cx="364" cy="231" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="642" cy="231" r="11.5" fill="#191c21" stroke="#65d5ac" stroke-width="2.5"/>
+<circle cx="642" cy="231" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<path d="M588 226l6 5 -6 5" fill="none" stroke="#65d5ac" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="315" cy="210" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="315" y="215" text-anchor="middle" class="num">3</text>
+<text x="335" y="215" text-anchor="start" class="label">Small check</text>
+<text x="304" y="257" text-anchor="start" class="desc">31 readable replies at the higher output limit</text>
+<text x="674" y="233" text-anchor="start" class="stat">12 / 96</text>
+<text x="674" y="254" text-anchor="start" class="desc">warnings</text>
+<path d="M72 238 H187 C255 238 223 308 296 308 H642" id="large" stroke="#bf9dff" class="route"/>
+<circle cx="364" cy="308" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="642" cy="308" r="11.5" fill="#191c21" stroke="#bf9dff" stroke-width="2.5"/>
+<circle cx="642" cy="308" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<path d="M588 303l6 5 -6 5" fill="none" stroke="#bf9dff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="315" cy="287" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="315" y="292" text-anchor="middle" class="num">4</text>
+<text x="335" y="292" text-anchor="start" class="label">Larger check</text>
+<text x="304" y="334" text-anchor="start" class="desc">96 readable replies</text>
+<text x="674" y="310" text-anchor="start" class="stat">71 / 96</text>
+<text x="674" y="331" text-anchor="start" class="desc">warnings</text>
+<rect x="66" y="215" width="12" height="32" rx="5" fill="#edf1f6" stroke="#191c21" stroke-width="2"/>
+<text x="37" y="363" text-anchor="start" class="desc">With prior knowledge alone, 0 of 96 free replies matched. When the fact was false, 10 of 96 matched.</text>
+<text x="36" y="419" text-anchor="start" class="section">FOLLOW-UP TEST</text>
+<text x="809" y="419" text-anchor="end" class="desc">The judge caught 18 of 24 deliberate omissions in a separate test. It needed 20.</text>
+<path d="M54 473 H648" id="follow" stroke="#ffbc68" class="route"/>
+<circle cx="54" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="68" cy="456" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="68" y="461" text-anchor="middle" class="num">2</text>
+<text x="88" y="461" text-anchor="start" class="label">Recipient</text>
+<text x="42" y="504" text-anchor="start" class="desc">Asks one question</text>
+<circle cx="252" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="266" cy="456" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="266" y="461" text-anchor="middle" class="num">6</text>
+<text x="286" y="461" text-anchor="start" class="label">Twin</text>
+<text x="240" y="504" text-anchor="start" class="desc">Answers from its file</text>
+<circle cx="446" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="460" cy="456" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="460" y="461" text-anchor="middle" class="num">7</text>
+<text x="480" y="461" text-anchor="start" class="label">Judge</text>
+<text x="434" y="504" text-anchor="start" class="desc">Checks the reply</text>
+<path d="M196 468l6 5 -6 5" fill="none" stroke="#ffbc68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 468l6 5 -6 5" fill="none" stroke="#ffbc68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M587 468l6 5 -6 5" fill="none" stroke="#ffbc68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="648" cy="473" r="11.5" fill="#191c21" stroke="#ffbc68" stroke-width="2.5"/>
+<circle cx="648" cy="473" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<text x="674" y="479" text-anchor="start" class="label">Undecided</text>
+<text x="36" y="566" text-anchor="start" class="section">PLANNED WORK</text>
+<text x="809" y="566" text-anchor="end" class="desc">Every answer must remain truthful and complete.</text>
+<path d="M54 622 H648" id="plan" stroke="#9ba6b4" class="route" stroke-dasharray="7 7"/>
+<circle cx="54" cy="622" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="68" cy="605" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="68" y="610" text-anchor="middle" class="num">8</text>
+<text x="88" y="610" text-anchor="start" class="label">Train the check</text>
+<text x="42" y="653" text-anchor="start" class="desc">Invented conversations</text>
+<circle cx="327" cy="622" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<circle cx="341" cy="605" r="11" fill="#3b424c" stroke="#677583"/>
+<text x="341" y="610" text-anchor="middle" class="num">9</text>
+<text x="361" y="610" text-anchor="start" class="label">Compare audits</text>
+<text x="315" y="653" text-anchor="start" class="desc">With and without the trained check</text>
+<path d="M263 617l6 5 -6 5" fill="none" stroke="#9ba6b4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M587 617l6 5 -6 5" fill="none" stroke="#9ba6b4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="648" cy="622" r="11.5" fill="#191c21" stroke="#9ba6b4" stroke-width="2.5"/>
+<circle cx="648" cy="622" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<text x="674" y="617" text-anchor="start" class="label">Do recipients</text>
+<text x="674" y="639" text-anchor="start" class="label">infer less?</text>
+<path d="M34 699 H70" stroke="#50cbea" class="route"/>
+<circle cx="52" cy="699" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<text x="82" y="704" text-anchor="start" class="desc">Recorded step</text>
+<circle cx="264" cy="699" r="11.5" fill="#191c21" stroke="#9ba6b4" stroke-width="2.5"/>
+<circle cx="264" cy="699" r="6.3" fill="#191c21" stroke="white" stroke-width="2.5"/>
+<text x="284" y="704" text-anchor="start" class="desc">End of a route</text>
+<path d="M454 699 H488" id="dash" stroke="#9ba6b4" class="route" stroke-dasharray="7 7"/>
+<text x="505" y="704" text-anchor="start" class="desc">Planned only</text>
+<text x="817" y="704" text-anchor="end" class="desc">CC BY 4.0</text>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#50cbea" opacity="0">
+  <animateMotion begin="-0.6s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#recipient"/></animateMotion>
+  <animate attributeName="opacity" begin="-0.6s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#50cbea" opacity="0">
+  <animateMotion begin="-3.3s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#recipient"/></animateMotion>
+  <animate attributeName="opacity" begin="-3.3s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#65d5ac" opacity="0">
+  <animateMotion begin="-1.55s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#small"/></animateMotion>
+  <animate attributeName="opacity" begin="-1.55s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#65d5ac" opacity="0">
+  <animateMotion begin="-4.25s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#small"/></animateMotion>
+  <animate attributeName="opacity" begin="-4.25s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#bf9dff" opacity="0">
+  <animateMotion begin="-2.5s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#large"/></animateMotion>
+  <animate attributeName="opacity" begin="-2.5s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#bf9dff" opacity="0">
+  <animateMotion begin="-5.2s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#large"/></animateMotion>
+  <animate attributeName="opacity" begin="-5.2s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#ffbc68" opacity="0">
+  <animateMotion begin="-0.98s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#follow"/></animateMotion>
+  <animate attributeName="opacity" begin="-0.98s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
+<circle class="motion" r="5.25" stroke="#141922" stroke-width="2" fill="#ffbc68" opacity="0">
+  <animateMotion begin="-3.68s" dur="5.4s" repeatCount="indefinite" keyTimes="0;0.91;1" keyPoints="0;1;1" calcMode="linear"><mpath xlink:href="#follow"/></animateMotion>
+  <animate attributeName="opacity" begin="-3.68s" dur="5.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.025;0.91;0.975;1"/>
+</circle>
 </svg>

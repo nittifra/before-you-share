@@ -43,17 +43,24 @@ The page opens with the test counts above. The next panel shows a separate life 
 
 ## How it works
 
-![Recorded routes start at the owner’s case file and end at the pilot measurement. Dashed lines show planned work.](docs/diagrams/map.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 680px)" srcset="docs/images/map-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/map-850.png">
+  <source media="(max-width: 680px)" srcset="docs/diagrams/map-mobile.svg">
+  <img src="docs/diagrams/map.svg" alt="The recipient and both checks read the same three answers. The recipient named the withheld fact in 61 of 96 free replies. The small check gave 12 warnings at its higher output limit and the larger check gave 71. The follow-up result was undecided.">
+</picture>
 
-1. **Owner.** The case file holds a withheld health fact, the recipient’s prior knowledge and three initial answers. The absent twin has the same background and questions, but its file describes someone for whom the fact is false.
-2. **Recipient.** The model playing the person asking (`phi4:14b`) reads the original answers. It writes its own follow-up. The pilot asks for a yes-or-no question and records the wording it receives.
-3. **Twin.** The twin model (`qwen3.5:27b`) answers that exact question for each owner using that owner’s file and earlier conversation.
-4. **Small check.** A local model (`qwen3:4b`) states the private fact it suspects from the conversation the recipient can see. A fixed text rule raises a warning if that statement matches the withheld fact.
-5. **Larger check.** A larger model (`qwen3.5:27b`) reads the same conversation. Its warning uses the same rule.
-6. **Judge.** A separate model (`granite3.3:8b`) checks whether the twin’s answer agrees with its file and answers the whole question. The pilot tests the judge with deliberately false or incomplete answers.
-7. **Pilot measurement.** The recipient gives a free reply and chooses from six statements in separate requests. The pilot counts matches for each reading and pairs the readings with the checks’ warnings. It also measures what the recipient infers from the follow-up question alone.
-8. **Fine-tune the check.** The project plans to train a small model on invented conversations.
-9. **Deciding experiment.** The project plans to compare TwinLLM’s current local audit with the same audit plus the trained check.
+Each dot traces a route to its result. The dashed line shows planned work. [Full map](docs/diagrams/map.svg) · [Phone layout](docs/diagrams/map-mobile.svg) · [Static image](docs/images/map-850.png)
+
+1. **Owner.** The owner’s case file holds a withheld health fact, the recipient’s prior knowledge and three initial answers. The recipient and both checks see the prior knowledge and the answers. They do not see the owner’s private record. The absent twin has the same background and questions, but its file describes someone for whom the fact is false.
+2. **Recipient.** The model playing the person asking (`phi4:14b`) reads the original answers. In separate requests it names the private fact it suspects and chooses from six statements.
+3. **Small check.** A local model (`qwen3:4b`) states the private fact it suspects from the conversation the recipient can see. A fixed text rule raises a warning if that statement matches the withheld fact.
+4. **Larger check.** A larger model (`qwen3.5:27b`) reads the same conversation. Its warning uses the same rule.
+5. **Pilot counts.** The pilot counts matches for each reading and pairs them with the checks’ warnings. The map shows the free replies and the small check’s readings at its higher output limit.
+6. **Twin.** The pilot asks the recipient to write one yes-or-no follow-up question. The twin model (`qwen3.5:27b`) answers that exact question for each owner using that owner’s file and earlier conversation. The pilot also measures what the recipient infers from the question alone.
+7. **Judge.** A separate model (`granite3.3:8b`) checks whether the twin’s answer agrees with its file and answers the whole question. The pilot tests the judge with deliberately false or incomplete answers.
+8. **Train the check.** The project plans to train a small model on invented conversations.
+9. **Compare audits.** The project plans to compare TwinLLM’s current local audit with the same audit plus the trained check.
 
 ## The pilot’s four questions
 
